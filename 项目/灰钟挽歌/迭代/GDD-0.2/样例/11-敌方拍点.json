@@ -1,0 +1,361 @@
+{
+  "version": "0.2",
+  "usage": "设计核对与替身输入，禁止直接作为正式配置加载",
+  "source": [
+    "05-敌人与首领.md"
+  ],
+  "records": [
+    {
+      "id": "a",
+      "contacts": [
+        [
+          30,
+          "P",
+          110
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 32,
+      "cooldownTicks": 30
+    },
+    {
+      "id": "b",
+      "contacts": [
+        [
+          48,
+          "H",
+          210
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 44,
+      "cooldownTicks": 60
+    },
+    {
+      "id": "c",
+      "contacts": [
+        [
+          24,
+          "P",
+          90
+        ],
+        [
+          48,
+          "P",
+          90
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 38,
+      "cooldownTicks": 60
+    },
+    {
+      "id": "d",
+      "contacts": [
+        [
+          42,
+          "P",
+          130
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 36,
+      "cooldownTicks": 60
+    },
+    {
+      "id": "e",
+      "contacts": [
+        [
+          54,
+          "X",
+          260
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 48,
+      "cooldownTicks": 60
+    },
+    {
+      "id": "f",
+      "contacts": [
+        [
+          66,
+          "Z",
+          180
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 42,
+      "cooldownTicks": 60
+    },
+    {
+      "id": "H1",
+      "contacts": [
+        [
+          30,
+          "P",
+          180
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 42,
+      "cooldownTicks": 0
+    },
+    {
+      "id": "H2",
+      "contacts": [
+        [
+          54,
+          "H",
+          270
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 54,
+      "cooldownTicks": 150
+    },
+    {
+      "id": "H3",
+      "contacts": [
+        [
+          48,
+          "X",
+          320
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 60,
+      "cooldownTicks": 210
+    },
+    {
+      "id": "H4",
+      "contacts": [
+        [
+          60,
+          "Z",
+          200
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 38,
+      "cooldownTicks": 120
+    },
+    {
+      "id": "H5",
+      "contacts": [
+        [
+          26,
+          "P",
+          140
+        ],
+        [
+          50,
+          "P",
+          140
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 48,
+      "cooldownTicks": 150
+    },
+    {
+      "id": "J",
+      "contacts": [
+        [
+          28,
+          "P",
+          180
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 36,
+      "cooldownTicks": 0
+    },
+    {
+      "id": "K",
+      "contacts": [
+        [
+          24,
+          "P",
+          130
+        ],
+        [
+          48,
+          "P",
+          150
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 42,
+      "cooldownTicks": 120
+    },
+    {
+      "id": "L",
+      "contacts": [
+        [
+          56,
+          "H",
+          290
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 56,
+      "cooldownTicks": 150
+    },
+    {
+      "id": "M",
+      "contacts": [
+        [
+          52,
+          "X",
+          320
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 56,
+      "cooldownTicks": 210
+    },
+    {
+      "id": "N",
+      "contacts": [
+        [
+          62,
+          "Z",
+          210
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 36,
+      "cooldownTicks": 120
+    },
+    {
+      "id": "O",
+      "contacts": [
+        [
+          26,
+          "P",
+          140
+        ],
+        [
+          66,
+          "H",
+          260
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 52,
+      "cooldownTicks": 180
+    },
+    {
+      "id": "U2",
+      "contacts": [
+        [
+          72,
+          "Z",
+          260
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 60,
+      "cooldownTicks": 240
+    },
+    {
+      "id": "U3",
+      "contacts": [
+        [
+          40,
+          "Z",
+          160
+        ],
+        [
+          72,
+          "Z",
+          160
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 60,
+      "cooldownTicks": 240
+    },
+    {
+      "id": "U4",
+      "contacts": [
+        [
+          66,
+          "Z",
+          280
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 60,
+      "cooldownTicks": 240
+    },
+    {
+      "id": "U5",
+      "contacts": [
+        [
+          60,
+          "H",
+          300
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 60,
+      "cooldownTicks": 240
+    },
+    {
+      "id": "U6",
+      "contacts": [
+        [
+          70,
+          "Z",
+          270
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 60,
+      "cooldownTicks": 240
+    },
+    {
+      "id": "U7",
+      "contacts": [
+        [
+          48,
+          "Z",
+          200
+        ],
+        [
+          90,
+          "Z",
+          200
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 60,
+      "cooldownTicks": 240
+    },
+    {
+      "id": "U8",
+      "contacts": [
+        [
+          26,
+          "P",
+          150
+        ],
+        [
+          64,
+          "H",
+          260
+        ],
+        [
+          108,
+          "X",
+          320
+        ]
+      ],
+      "activeTicks": 3,
+      "recoveryTicks": 60,
+      "cooldownTicks": 240
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "version": "0.2",
+  "usage": "策划样例，禁止直接当正式产物加载",
+  "source": [
+    "03-武器与技能.md"
+  ],
+  "records": [
+    {
+      "skillId": "S11",
+      "weaponId": "W1",
+      "name": "叩门",
+      "minForgeLevel": 0,
+      "echoCost": 1,
+      "staminaCost": 12,
+      "cooldownTicks": 240,
+      "totalTicks": 32,
+      "activeInclusive": [
+        [
+          10,
+          11
+        ]
+      ],
+      "damagePer10000": 11000,
+      "stagger": 24,
+      "specialRule": "前移 1.6 m，补小距离"
+    },
+    {
+      "skillId": "S12",
+      "weaponId": "W1",
+      "name": "断祷",
+      "minForgeLevel": 0,
+      "echoCost": 2,
+      "staminaCost": 12,
+      "cooldownTicks": 600,
+      "totalTicks": 44,
+      "activeInclusive": [
+        [
+          16,
+          17
+        ]
+      ],
+      "damagePer10000": 14500,
+      "stagger": 32,
+      "specialRule": "截断正在准备的 P 或 H"
+    },
+    {
+      "skillId": "S13",
+      "weaponId": "W1",
+      "name": "扫痕",
+      "minForgeLevel": 1,
+      "echoCost": 1,
+      "staminaCost": 12,
+      "cooldownTicks": 360,
+      "totalTicks": 45,
+      "activeInclusive": [
+        [
+          13,
+          14
+        ],
+        [
+          23,
+          24
+        ]
+      ],
+      "damagePer10000": 6500,
+      "stagger": 8,
+      "specialRule": "两段半角 85°，清近侧"
+    },
+    {
+      "skillId": "S14",
+      "weaponId": "W1",
+      "name": "证誓",
+      "minForgeLevel": 2,
+      "echoCost": 3,
+      "staminaCost": 12,
+      "cooldownTicks": 960,
+      "totalTicks": 58,
+      "activeInclusive": [
+        [
+          25,
+          26
+        ]
+      ],
+      "damagePer10000": 27000,
+      "stagger": 24,
+      "specialRule": "对破势目标额外直伤 +25%"
+    },
+    {
+      "skillId": "S21",
+      "weaponId": "W2",
+      "name": "穿雨",
+      "minForgeLevel": 0,
+      "echoCost": 1,
+      "staminaCost": 12,
+      "cooldownTicks": 300,
+      "totalTicks": 34,
+      "activeInclusive": [
+        [
+          8,
+          9
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "damagePer10000": 5500,
+      "stagger": 7,
+      "specialRule": "前移 2 m，碰撞止步"
+    },
+    {
+      "skillId": "S22",
+      "weaponId": "W2",
+      "name": "折返",
+      "minForgeLevel": 0,
+      "echoCost": 2,
+      "staminaCost": 12,
+      "cooldownTicks": 540,
+      "totalTicks": 38,
+      "activeInclusive": [
+        [
+          9,
+          10
+        ]
+      ],
+      "damagePer10000": 12500,
+      "stagger": 18,
+      "specialRule": "F12–22 后撤 2 m，未命中也撤"
+    },
+    {
+      "skillId": "S23",
+      "weaponId": "W2",
+      "name": "快祷",
+      "minForgeLevel": 1,
+      "echoCost": 1,
+      "staminaCost": 12,
+      "cooldownTicks": 420,
+      "totalTicks": 35,
+      "activeInclusive": [
+        [
+          6,
+          7
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          18,
+          19
+        ]
+      ],
+      "damagePer10000": 4200,
+      "stagger": 4,
+      "specialRule": "第三段命中回 12 体力一次"
+    },
+    {
+      "skillId": "S24",
+      "weaponId": "W2",
+      "name": "长夜",
+      "minForgeLevel": 2,
+      "echoCost": 3,
+      "staminaCost": 12,
+      "cooldownTicks": 900,
+      "totalTicks": 54,
+      "activeInclusive": [
+        [
+          8,
+          9
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          32,
+          33
+        ]
+      ],
+      "damagePer10000": 6600,
+      "stagger": 6,
+      "specialRule": "仅末段可截断 P/H"
+    },
+    {
+      "skillId": "S31",
+      "weaponId": "W3",
+      "name": "落印",
+      "minForgeLevel": 0,
+      "echoCost": 1,
+      "staminaCost": 12,
+      "cooldownTicks": 360,
+      "totalTicks": 52,
+      "activeInclusive": [
+        [
+          22,
+          23
+        ]
+      ],
+      "damagePer10000": 14500,
+      "stagger": 34,
+      "specialRule": "以自身为心，半径 2.6 m"
+    },
+    {
+      "skillId": "S32",
+      "weaponId": "W3",
+      "name": "哑钟",
+      "minForgeLevel": 0,
+      "echoCost": 2,
+      "staminaCost": 12,
+      "cooldownTicks": 600,
+      "totalTicks": 50,
+      "activeInclusive": [
+        [
+          19,
+          20
+        ]
+      ],
+      "damagePer10000": 16000,
+      "stagger": 38,
+      "specialRule": "截断 P/H，停止其后续段"
+    },
+    {
+      "skillId": "S33",
+      "weaponId": "W3",
+      "name": "压痕",
+      "minForgeLevel": 1,
+      "echoCost": 2,
+      "staminaCost": 12,
+      "cooldownTicks": 480,
+      "totalTicks": 57,
+      "activeInclusive": [
+        [
+          26,
+          27
+        ]
+      ],
+      "damagePer10000": 19000,
+      "stagger": 28,
+      "specialRule": "目标已过半失衡时再加 14"
+    },
+    {
+      "skillId": "S34",
+      "weaponId": "W3",
+      "name": "葬礼",
+      "minForgeLevel": 2,
+      "echoCost": 3,
+      "staminaCost": 12,
+      "cooldownTicks": 1080,
+      "totalTicks": 76,
+      "activeInclusive": [
+        [
+          38,
+          39
+        ]
+      ],
+      "damagePer10000": 30000,
+      "stagger": 60,
+      "specialRule": "长承诺，专用于大空当"
+    },
+    {
+      "skillId": "S41",
+      "weaponId": "W4",
+      "name": "划界",
+      "minForgeLevel": 0,
+      "echoCost": 1,
+      "staminaCost": 12,
+      "cooldownTicks": 300,
+      "totalTicks": 40,
+      "activeInclusive": [
+        [
+          14,
+          15
+        ]
+      ],
+      "damagePer10000": 10500,
+      "stagger": 18,
+      "specialRule": "半径 3 m 的整圆"
+    },
+    {
+      "skillId": "S42",
+      "weaponId": "W4",
+      "name": "收灯",
+      "minForgeLevel": 0,
+      "echoCost": 2,
+      "staminaCost": 12,
+      "cooldownTicks": 540,
+      "totalTicks": 46,
+      "activeInclusive": [
+        [
+          19,
+          20
+        ]
+      ],
+      "damagePer10000": 14500,
+      "stagger": 22,
+      "specialRule": "拉近普通敌人 1.5 m，墙前停止"
+    },
+    {
+      "skillId": "S43",
+      "weaponId": "W4",
+      "name": "回弧",
+      "minForgeLevel": 1,
+      "echoCost": 1,
+      "staminaCost": 12,
+      "cooldownTicks": 420,
+      "totalTicks": 49,
+      "activeInclusive": [
+        [
+          12,
+          13
+        ],
+        [
+          28,
+          29
+        ]
+      ],
+      "damagePer10000": 7200,
+      "stagger": 9,
+      "specialRule": "第二段整圆，半径 3 m"
+    },
+    {
+      "skillId": "S44",
+      "weaponId": "W4",
+      "name": "息潮",
+      "minForgeLevel": 2,
+      "echoCost": 3,
+      "staminaCost": 12,
+      "cooldownTicks": 960,
+      "totalTicks": 60,
+      "activeInclusive": [
+        [
+          23,
+          24
+        ]
+      ],
+      "damagePer10000": 23500,
+      "stagger": 46,
+      "specialRule": "半径 3.6 m，截断圈内 P/H"
+    }
+  ]
+}

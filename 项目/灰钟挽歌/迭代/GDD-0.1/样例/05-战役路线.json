@@ -1,0 +1,715 @@
+{
+  "version": "0.1",
+  "usage": "策划样例，禁止直接当正式产物加载",
+  "source": [
+    "04-天赋与成长.md",
+    "05-敌人与首领.md",
+    "06-章节关卡与存档.md"
+  ],
+  "records": [
+    {
+      "chapterId": "01",
+      "name": "雨祷庭",
+      "kit": "教堂",
+      "requiresClear": null,
+      "bossId": "B01",
+      "areas": [
+        {
+          "areaId": "01A",
+          "name": "钉门街",
+          "enemyPool": [
+            "E01",
+            "E02",
+            "E01"
+          ],
+          "groups": [
+            [
+              "E01"
+            ],
+            [
+              "E01",
+              "E02"
+            ],
+            [
+              "E01",
+              "E01"
+            ]
+          ]
+        },
+        {
+          "areaId": "01B",
+          "name": "倒廊",
+          "enemyPool": [
+            "E02",
+            "E01",
+            "E03"
+          ],
+          "groups": [
+            [
+              "E02"
+            ],
+            [
+              "E02",
+              "E01"
+            ],
+            [
+              "E03",
+              "E02"
+            ]
+          ]
+        },
+        {
+          "areaId": "01C",
+          "name": "风铃阶",
+          "enemyPool": [
+            "E01",
+            "E03",
+            "E04"
+          ],
+          "groups": [
+            [
+              "E01"
+            ],
+            [
+              "E01",
+              "E03"
+            ],
+            [
+              "E04",
+              "E01"
+            ]
+          ]
+        }
+      ],
+      "mainRule": "把左右两根落绳都挂回门钩，打开庭门。放下梯子回第一口钟",
+      "firstClear": {
+        "key": "main.01",
+        "talentPoints": 2,
+        "bronze": 4,
+        "unlockWeapon": null
+      },
+      "sideRule": "洗衣房，循晾绳找到裁衣人。交回「弥恩」",
+      "sideReward": {
+        "key": "side.01",
+        "talentPoints": 1,
+        "plaque": "弥恩"
+      }
+    },
+    {
+      "chapterId": "02",
+      "name": "失火井",
+      "kit": "矿坑",
+      "requiresClear": "01",
+      "bossId": "B02",
+      "areas": [
+        {
+          "areaId": "02A",
+          "name": "旧秤台",
+          "enemyPool": [
+            "E03",
+            "E01",
+            "E03"
+          ],
+          "groups": [
+            [
+              "E03"
+            ],
+            [
+              "E03",
+              "E01"
+            ],
+            [
+              "E03",
+              "E03"
+            ]
+          ]
+        },
+        {
+          "areaId": "02B",
+          "name": "绞盘井",
+          "enemyPool": [
+            "E01",
+            "E04",
+            "E05"
+          ],
+          "groups": [
+            [
+              "E01"
+            ],
+            [
+              "E01",
+              "E04"
+            ],
+            [
+              "E05",
+              "E01"
+            ]
+          ]
+        },
+        {
+          "areaId": "02C",
+          "name": "炉床",
+          "enemyPool": [
+            "E03",
+            "E05",
+            "E09"
+          ],
+          "groups": [
+            [
+              "E03"
+            ],
+            [
+              "E03",
+              "E05"
+            ],
+            [
+              "E09",
+              "E03"
+            ]
+          ]
+        }
+      ],
+      "mainRule": "放开上下两只制动轮，升降台开通，平台不到位时可从任一层呼回",
+      "firstClear": {
+        "key": "main.02",
+        "talentPoints": 2,
+        "bronze": 4,
+        "unlockWeapon": "W3"
+      },
+      "sideRule": "冷炉边的煤面，击败后取「佩洛」",
+      "sideReward": {
+        "key": "side.02",
+        "talentPoints": 1,
+        "plaque": "佩洛"
+      }
+    },
+    {
+      "chapterId": "03",
+      "name": "断帆港",
+      "kit": "港墙",
+      "requiresClear": "02",
+      "bossId": "B03",
+      "areas": [
+        {
+          "areaId": "03A",
+          "name": "染布巷",
+          "enemyPool": [
+            "E04",
+            "E02",
+            "E04"
+          ],
+          "groups": [
+            [
+              "E04"
+            ],
+            [
+              "E04",
+              "E02"
+            ],
+            [
+              "E04",
+              "E04"
+            ]
+          ]
+        },
+        {
+          "areaId": "03B",
+          "name": "帆棚",
+          "enemyPool": [
+            "E05",
+            "E04",
+            "E06"
+          ],
+          "groups": [
+            [
+              "E05"
+            ],
+            [
+              "E05",
+              "E04"
+            ],
+            [
+              "E06",
+              "E05"
+            ]
+          ]
+        },
+        {
+          "areaId": "03C",
+          "name": "桅楼",
+          "enemyPool": [
+            "E04",
+            "E06",
+            "E10"
+          ],
+          "groups": [
+            [
+              "E04"
+            ],
+            [
+              "E04",
+              "E06"
+            ],
+            [
+              "E10",
+              "E04"
+            ]
+          ]
+        }
+      ],
+      "mainRule": "顺灯影转动两座帆架，各有三档，照亮码头即可。翻桥回低岸",
+      "firstClear": {
+        "key": "main.03",
+        "talentPoints": 2,
+        "bronze": 4,
+        "unlockWeapon": null
+      },
+      "sideRule": "退潮仓，挪开浮箱，读货签取「瑟拉」",
+      "sideReward": {
+        "key": "side.03",
+        "talentPoints": 1,
+        "plaque": "瑟拉"
+      }
+    },
+    {
+      "chapterId": "04",
+      "name": "溺誓河",
+      "kit": "港墙",
+      "requiresClear": "03",
+      "bossId": "B04",
+      "areas": [
+        {
+          "areaId": "04A",
+          "name": "栈桥",
+          "enemyPool": [
+            "E05",
+            "E03",
+            "E05"
+          ],
+          "groups": [
+            [
+              "E05"
+            ],
+            [
+              "E05",
+              "E03"
+            ],
+            [
+              "E05",
+              "E05"
+            ]
+          ]
+        },
+        {
+          "areaId": "04B",
+          "name": "税关",
+          "enemyPool": [
+            "E06",
+            "E04",
+            "E07"
+          ],
+          "groups": [
+            [
+              "E06"
+            ],
+            [
+              "E06",
+              "E04"
+            ],
+            [
+              "E07",
+              "E06"
+            ]
+          ]
+        },
+        {
+          "areaId": "04C",
+          "name": "河闸",
+          "enemyPool": [
+            "E05",
+            "E07",
+            "E10"
+          ],
+          "groups": [
+            [
+              "E05"
+            ],
+            [
+              "E05",
+              "E07"
+            ],
+            [
+              "E10",
+              "E05"
+            ]
+          ]
+        }
+      ],
+      "mainRule": "内外两座闸依次切换至低水位。标记最后安全平台，放开渡船回税关",
+      "firstClear": {
+        "key": "main.04",
+        "talentPoints": 2,
+        "bronze": 4,
+        "unlockWeapon": "W4"
+      },
+      "sideRule": "离岸灯室挑战渡灯，取「达诺」",
+      "sideReward": {
+        "key": "side.04",
+        "talentPoints": 1,
+        "plaque": "达诺"
+      }
+    },
+    {
+      "chapterId": "05",
+      "name": "盲文院",
+      "kit": "教堂",
+      "requiresClear": "04",
+      "bossId": "B05",
+      "areas": [
+        {
+          "areaId": "05A",
+          "name": "印街",
+          "enemyPool": [
+            "E07",
+            "E04",
+            "E07"
+          ],
+          "groups": [
+            [
+              "E07"
+            ],
+            [
+              "E07",
+              "E04"
+            ],
+            [
+              "E07",
+              "E07"
+            ]
+          ]
+        },
+        {
+          "areaId": "05B",
+          "name": "纸库",
+          "enemyPool": [
+            "E04",
+            "E06",
+            "E08"
+          ],
+          "groups": [
+            [
+              "E04"
+            ],
+            [
+              "E04",
+              "E06"
+            ],
+            [
+              "E08",
+              "E04"
+            ]
+          ]
+        },
+        {
+          "areaId": "05C",
+          "name": "听写堂",
+          "enemyPool": [
+            "E07",
+            "E08",
+            "E11"
+          ],
+          "groups": [
+            [
+              "E07"
+            ],
+            [
+              "E07",
+              "E08"
+            ],
+            [
+              "E11",
+              "E07"
+            ]
+          ]
+        }
+      ],
+      "mainRule": "三面印板按墙上凹槽由浅至深压下，错序仅退当前序列。暗门回纸库",
+      "firstClear": {
+        "key": "main.05",
+        "talentPoints": 2,
+        "bronze": 4,
+        "unlockWeapon": null
+      },
+      "sideRule": "看压痕找到缺页，交还誊本取「温迦」",
+      "sideReward": {
+        "key": "side.05",
+        "talentPoints": 1,
+        "plaque": "温迦"
+      }
+    },
+    {
+      "chapterId": "06",
+      "name": "缄林",
+      "kit": "林谷",
+      "requiresClear": "05",
+      "bossId": "B06",
+      "areas": [
+        {
+          "areaId": "06A",
+          "name": "沉木径",
+          "enemyPool": [
+            "E08",
+            "E02",
+            "E08"
+          ],
+          "groups": [
+            [
+              "E08"
+            ],
+            [
+              "E08",
+              "E02"
+            ],
+            [
+              "E08",
+              "E08"
+            ]
+          ]
+        },
+        {
+          "areaId": "06B",
+          "name": "倒树桥",
+          "enemyPool": [
+            "E06",
+            "E08",
+            "E09"
+          ],
+          "groups": [
+            [
+              "E06"
+            ],
+            [
+              "E06",
+              "E08"
+            ],
+            [
+              "E09",
+              "E06"
+            ]
+          ]
+        },
+        {
+          "areaId": "06C",
+          "name": "空棺场",
+          "enemyPool": [
+            "E06",
+            "E09",
+            "E11"
+          ],
+          "groups": [
+            [
+              "E06"
+            ],
+            [
+              "E06",
+              "E09"
+            ],
+            [
+              "E11",
+              "E06"
+            ]
+          ]
+        }
+      ],
+      "mainRule": "转动三面风标朝向白树，枝桥落下。解绳让树筏回起点",
+      "firstClear": {
+        "key": "main.06",
+        "talentPoints": 2,
+        "bronze": 4,
+        "unlockWeapon": null
+      },
+      "sideRule": "沿无风树叶找到林诵，击败取「葵」",
+      "sideReward": {
+        "key": "side.06",
+        "talentPoints": 1,
+        "plaque": "葵"
+      }
+    },
+    {
+      "chapterId": "07",
+      "name": "旧王街",
+      "kit": "港墙",
+      "requiresClear": "06",
+      "bossId": "B07",
+      "areas": [
+        {
+          "areaId": "07A",
+          "name": "熄灯市",
+          "enemyPool": [
+            "E07",
+            "E05",
+            "E08"
+          ],
+          "groups": [
+            [
+              "E07"
+            ],
+            [
+              "E07",
+              "E05"
+            ],
+            [
+              "E08",
+              "E07"
+            ]
+          ]
+        },
+        {
+          "areaId": "07B",
+          "name": "名册坊",
+          "enemyPool": [
+            "E08",
+            "E07",
+            "E10"
+          ],
+          "groups": [
+            [
+              "E08"
+            ],
+            [
+              "E08",
+              "E07"
+            ],
+            [
+              "E10",
+              "E08"
+            ]
+          ]
+        },
+        {
+          "areaId": "07C",
+          "name": "废衙",
+          "enemyPool": [
+            "E04",
+            "E08",
+            "E12"
+          ],
+          "groups": [
+            [
+              "E04"
+            ],
+            [
+              "E04",
+              "E08"
+            ],
+            [
+              "E12",
+              "E04"
+            ]
+          ]
+        }
+      ],
+      "mainRule": "点亮东西两列窗，投影合成钟形。穿宅翻闩回起点",
+      "firstClear": {
+        "key": "main.07",
+        "talentPoints": 2,
+        "bronze": 4,
+        "unlockWeapon": null
+      },
+      "sideRule": "原登记厅挑战旧卫，取「柯伦」",
+      "sideReward": {
+        "key": "side.07",
+        "talentPoints": 1,
+        "plaque": "柯伦"
+      }
+    },
+    {
+      "chapterId": "08",
+      "name": "倒悬塔",
+      "kit": "教堂与矿坑",
+      "requiresClear": "07",
+      "bossId": "B08",
+      "areas": [
+        {
+          "areaId": "08A",
+          "name": "底层机井",
+          "enemyPool": [
+            "E03",
+            "E06",
+            "E10"
+          ],
+          "groups": [
+            [
+              "E03"
+            ],
+            [
+              "E03",
+              "E06"
+            ],
+            [
+              "E10",
+              "E03"
+            ]
+          ]
+        },
+        {
+          "areaId": "08B",
+          "name": "倒阶",
+          "enemyPool": [
+            "E07",
+            "E04",
+            "E11"
+          ],
+          "groups": [
+            [
+              "E07"
+            ],
+            [
+              "E07",
+              "E04"
+            ],
+            [
+              "E11",
+              "E07"
+            ]
+          ]
+        },
+        {
+          "areaId": "08C",
+          "name": "无名席",
+          "enemyPool": [
+            "E08",
+            "E05",
+            "E12"
+          ],
+          "groups": [
+            [
+              "E08"
+            ],
+            [
+              "E08",
+              "E05"
+            ],
+            [
+              "E12",
+              "E08"
+            ]
+          ]
+        }
+      ],
+      "mainRule": "让三层钟摆停向窗光，完成一层便固定。升降笼直通终庭前室",
+      "firstClear": {
+        "key": "main.08",
+        "talentPoints": 2,
+        "bronze": 4,
+        "unlockWeapon": null
+      },
+      "sideRule": "从背面听完摇篮曲，或读完整字幕，取「弥拉」",
+      "sideReward": {
+        "key": "side.08",
+        "talentPoints": 1,
+        "plaque": "弥拉"
+      }
+    }
+  ]
+}

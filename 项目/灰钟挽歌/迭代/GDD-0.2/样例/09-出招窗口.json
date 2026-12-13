@@ -1,0 +1,299 @@
+{
+  "version": "0.2",
+  "usage": "设计核对与替身输入，禁止直接作为正式配置加载",
+  "source": [
+    "02-操作镜头与弹反.md",
+    "03-武器与技能.md",
+    "12-玩法循环与战斗细则.md"
+  ],
+  "records": [
+    {
+      "id": "W1_L1",
+      "link": 14,
+      "defend": 16,
+      "swap": 14,
+      "missDefend": 22,
+      "free": 28
+    },
+    {
+      "id": "W1_L2",
+      "link": 16,
+      "defend": 18,
+      "swap": 16,
+      "missDefend": 24,
+      "free": 30
+    },
+    {
+      "id": "W1_L3",
+      "link": 20,
+      "defend": 22,
+      "swap": 20,
+      "missDefend": 32,
+      "free": 38
+    },
+    {
+      "id": "W1_H",
+      "link": null,
+      "defend": 33,
+      "swap": 48,
+      "missDefend": 33,
+      "free": 52
+    },
+    {
+      "id": "W2_L1",
+      "link": 11,
+      "defend": 13,
+      "swap": 11,
+      "missDefend": 16,
+      "free": 22
+    },
+    {
+      "id": "W2_L2",
+      "link": 12,
+      "defend": 14,
+      "swap": 12,
+      "missDefend": 18,
+      "free": 24
+    },
+    {
+      "id": "W2_L3",
+      "link": 16,
+      "defend": 18,
+      "swap": 16,
+      "missDefend": 24,
+      "free": 30
+    },
+    {
+      "id": "W2_H",
+      "link": null,
+      "defend": 26,
+      "swap": 35,
+      "missDefend": 26,
+      "free": 39
+    },
+    {
+      "id": "W3_L1",
+      "link": 21,
+      "defend": 23,
+      "swap": 21,
+      "missDefend": 34,
+      "free": 40
+    },
+    {
+      "id": "W3_L2",
+      "link": 24,
+      "defend": 26,
+      "swap": 24,
+      "missDefend": 38,
+      "free": 44
+    },
+    {
+      "id": "W3_L3",
+      "link": 28,
+      "defend": 30,
+      "swap": 28,
+      "missDefend": 46,
+      "free": 52
+    },
+    {
+      "id": "W3_H",
+      "link": null,
+      "defend": 43,
+      "swap": 64,
+      "missDefend": 43,
+      "free": 68
+    },
+    {
+      "id": "W4_L1",
+      "link": 18,
+      "defend": 20,
+      "swap": 18,
+      "missDefend": 28,
+      "free": 34
+    },
+    {
+      "id": "W4_L2",
+      "link": 21,
+      "defend": 23,
+      "swap": 21,
+      "missDefend": 32,
+      "free": 38
+    },
+    {
+      "id": "W4_L3",
+      "link": 26,
+      "defend": 28,
+      "swap": 26,
+      "missDefend": 40,
+      "free": 46
+    },
+    {
+      "id": "W4_H",
+      "link": null,
+      "defend": 37,
+      "swap": 52,
+      "missDefend": 37,
+      "free": 56
+    },
+    {
+      "id": "S11",
+      "link": null,
+      "defend": 18,
+      "swap": 28,
+      "missDefend": 18,
+      "free": 32,
+      "test": "目标后撤至 3.6 m，用前移补距离",
+      "edge": "隔柱停下，不能穿墙"
+    },
+    {
+      "id": "S12",
+      "link": null,
+      "defend": 24,
+      "swap": 40,
+      "missDefend": 24,
+      "free": 44,
+      "test": "在 H2 的 F30 起手，F46 接触",
+      "edge": "尚未生效才中断，已出招只计伤"
+    },
+    {
+      "id": "S13",
+      "link": null,
+      "defend": 31,
+      "swap": 41,
+      "missDefend": 31,
+      "free": 45,
+      "test": "左右各 70° 摆桩，第二段收尾",
+      "edge": "每目标每段一次，不送轻三余响"
+    },
+    {
+      "id": "S14",
+      "link": null,
+      "defend": 33,
+      "swap": 54,
+      "missDefend": 33,
+      "free": 58,
+      "test": "破势早段用，保留走位自由",
+      "edge": "破势消失后失去两种增益"
+    },
+    {
+      "id": "S21",
+      "link": null,
+      "defend": 23,
+      "swap": 30,
+      "missDefend": 23,
+      "free": 34,
+      "test": "进身抢 E02 软前摇",
+      "edge": "只在首段前推进，不二次吸附"
+    },
+    {
+      "id": "S22",
+      "link": null,
+      "defend": 17,
+      "swap": 34,
+      "missDefend": 17,
+      "free": 38,
+      "test": "贴近出手后退回圈外",
+      "edge": "退路碰墙即停，无无敌"
+    },
+    {
+      "id": "S23",
+      "link": null,
+      "defend": 26,
+      "swap": 31,
+      "missDefend": 26,
+      "free": 35,
+      "test": "余额 12 体力起手，末段回体",
+      "edge": "前两段命中无返还"
+    },
+    {
+      "id": "S24",
+      "link": null,
+      "defend": 40,
+      "swap": 50,
+      "missDefend": 40,
+      "free": 54,
+      "test": "在 H2 的 F12 起手，末段 F44 截断",
+      "edge": "前三段不能截硬招"
+    },
+    {
+      "id": "S31",
+      "link": null,
+      "defend": 30,
+      "swap": 48,
+      "missDefend": 30,
+      "free": 52,
+      "test": "双目标围身时补阈值",
+      "edge": "被硬直取消则不退格"
+    },
+    {
+      "id": "S32",
+      "link": null,
+      "defend": 27,
+      "swap": 46,
+      "missDefend": 27,
+      "free": 50,
+      "test": "O 的第一拍已过，瞄准后半招",
+      "edge": "已发第一拍仍结算"
+    },
+    {
+      "id": "S33",
+      "link": null,
+      "defend": 34,
+      "swap": 53,
+      "missDefend": 34,
+      "free": 57,
+      "test": "目标 61/120 时打，额外 14",
+      "edge": "60/120 不触发，看接触前"
+    },
+    {
+      "id": "S34",
+      "link": null,
+      "defend": 46,
+      "swap": 72,
+      "missDefend": 46,
+      "free": 76,
+      "test": "失衡将满或 U 招长恢复时预判",
+      "edge": "不给霸体，近身贪招会断"
+    },
+    {
+      "id": "S41",
+      "link": null,
+      "defend": 22,
+      "swap": 36,
+      "missDefend": 22,
+      "free": 40,
+      "test": "后方目标也可中，适合脱围",
+      "edge": "同圆被墙分割时只打本侧"
+    },
+    {
+      "id": "S42",
+      "link": null,
+      "defend": 27,
+      "swap": 42,
+      "missDefend": 27,
+      "free": 46,
+      "test": "拉普通远敌进入后续轻链",
+      "edge": "精英不动，牵引不穿人"
+    },
+    {
+      "id": "S43",
+      "link": null,
+      "defend": 36,
+      "swap": 45,
+      "missDefend": 36,
+      "free": 49,
+      "test": "侧背目标只吃第二段",
+      "edge": "两段均以各自生效时位置为心"
+    },
+    {
+      "id": "S44",
+      "link": null,
+      "defend": 31,
+      "swap": 56,
+      "missDefend": 31,
+      "free": 60,
+      "test": "同时压住两名正在读 P/H 的敌人",
+      "edge": "圈外或 X/Z 危险不撤销"
+    }
+  ]
+}

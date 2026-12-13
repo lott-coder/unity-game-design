@@ -1,0 +1,7 @@
+# 可重建的本地索引与临时产物
+.vector-index/
+.task-index/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+~$*

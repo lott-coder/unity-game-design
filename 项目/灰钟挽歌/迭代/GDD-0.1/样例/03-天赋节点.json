@@ -1,0 +1,246 @@
+{
+  "version": "0.1",
+  "usage": "策划样例，禁止直接当正式产物加载",
+  "source": [
+    "04-天赋与成长.md"
+  ],
+  "records": [
+    {
+      "nodeId": "A01",
+      "name": "定神",
+      "cost": 1,
+      "prerequisiteAny": [],
+      "exclusiveGroup": null,
+      "rule": "格挡消耗 −2"
+    },
+    {
+      "nodeId": "A02",
+      "name": "静候",
+      "cost": 1,
+      "prerequisiteAny": [
+        "A01"
+      ],
+      "exclusiveGroup": null,
+      "rule": "弹反回体额外 +6"
+    },
+    {
+      "nodeId": "A03",
+      "name": "立足",
+      "cost": 1,
+      "prerequisiteAny": [
+        "A01"
+      ],
+      "exclusiveGroup": null,
+      "rule": "破防缩短 6 步"
+    },
+    {
+      "nodeId": "A04",
+      "name": "回敬",
+      "cost": 2,
+      "prerequisiteAny": [
+        "A02"
+      ],
+      "exclusiveGroup": null,
+      "rule": "P 弹反失衡 +6"
+    },
+    {
+      "nodeId": "A05",
+      "name": "沉腕",
+      "cost": 2,
+      "prerequisiteAny": [
+        "A03"
+      ],
+      "exclusiveGroup": null,
+      "rule": "H 格挡减至 10% 受伤"
+    },
+    {
+      "nodeId": "A06",
+      "name": "护心",
+      "cost": 2,
+      "prerequisiteAny": [
+        "A04",
+        "A05"
+      ],
+      "exclusiveGroup": null,
+      "rule": "破防受伤降至 35%"
+    },
+    {
+      "nodeId": "A07",
+      "name": "回钟",
+      "cost": 2,
+      "prerequisiteAny": [
+        "A06"
+      ],
+      "exclusiveGroup": null,
+      "rule": "H 弹反失衡 +8"
+    },
+    {
+      "nodeId": "A08",
+      "name": "复调",
+      "cost": 3,
+      "prerequisiteAny": [
+        "A07"
+      ],
+      "exclusiveGroup": "capstone",
+      "rule": "每第三次弹反额外 +1 格"
+    },
+    {
+      "nodeId": "B01",
+      "name": "赶路",
+      "cost": 1,
+      "prerequisiteAny": [],
+      "exclusiveGroup": null,
+      "rule": "疾跑每秒少耗 3"
+    },
+    {
+      "nodeId": "B02",
+      "name": "快步",
+      "cost": 1,
+      "prerequisiteAny": [
+        "B01"
+      ],
+      "exclusiveGroup": null,
+      "rule": "闪避耗体 −3"
+    },
+    {
+      "nodeId": "B03",
+      "name": "利落",
+      "cost": 1,
+      "prerequisiteAny": [
+        "B01"
+      ],
+      "exclusiveGroup": null,
+      "rule": "轻三直伤 +12%"
+    },
+    {
+      "nodeId": "B04",
+      "name": "渡鸦",
+      "cost": 2,
+      "prerequisiteAny": [
+        "B02"
+      ],
+      "exclusiveGroup": null,
+      "rule": "借响直伤 +15%"
+    },
+    {
+      "nodeId": "B05",
+      "name": "乘隙",
+      "cost": 2,
+      "prerequisiteAny": [
+        "B03"
+      ],
+      "exclusiveGroup": null,
+      "rule": "重击失衡 +15%"
+    },
+    {
+      "nodeId": "B06",
+      "name": "续步",
+      "cost": 2,
+      "prerequisiteAny": [
+        "B04",
+        "B05"
+      ],
+      "exclusiveGroup": null,
+      "rule": "借响窗延至 32 步"
+    },
+    {
+      "nodeId": "B07",
+      "name": "追音",
+      "cost": 2,
+      "prerequisiteAny": [
+        "B06"
+      ],
+      "exclusiveGroup": null,
+      "rule": "轻三命中回 8 体力"
+    },
+    {
+      "nodeId": "B08",
+      "name": "飞渡",
+      "cost": 3,
+      "prerequisiteAny": [
+        "B07"
+      ],
+      "exclusiveGroup": "capstone",
+      "rule": "每第三次借响命中返 1 格"
+    },
+    {
+      "nodeId": "C01",
+      "name": "余温",
+      "cost": 1,
+      "prerequisiteAny": [],
+      "exclusiveGroup": null,
+      "rule": "药效 +40"
+    },
+    {
+      "nodeId": "C02",
+      "name": "提灯",
+      "cost": 1,
+      "prerequisiteAny": [
+        "C01"
+      ],
+      "exclusiveGroup": null,
+      "rule": "体力上限 +8"
+    },
+    {
+      "nodeId": "C03",
+      "name": "暖火",
+      "cost": 1,
+      "prerequisiteAny": [
+        "C01"
+      ],
+      "exclusiveGroup": null,
+      "rule": "生命上限 +80"
+    },
+    {
+      "nodeId": "C04",
+      "name": "复燃",
+      "cost": 2,
+      "prerequisiteAny": [
+        "C02"
+      ],
+      "exclusiveGroup": null,
+      "rule": "恢复延迟 −6 步"
+    },
+    {
+      "nodeId": "C05",
+      "name": "安息",
+      "cost": 2,
+      "prerequisiteAny": [
+        "C03"
+      ],
+      "exclusiveGroup": null,
+      "rule": "处决命中回 60 生命"
+    },
+    {
+      "nodeId": "C06",
+      "name": "敛息",
+      "cost": 2,
+      "prerequisiteAny": [
+        "C04",
+        "C05"
+      ],
+      "exclusiveGroup": null,
+      "rule": "格挡回体升至 75%"
+    },
+    {
+      "nodeId": "C07",
+      "name": "从容",
+      "cost": 2,
+      "prerequisiteAny": [
+        "C06"
+      ],
+      "exclusiveGroup": null,
+      "rule": "饮药承诺提前至 F30"
+    },
+    {
+      "nodeId": "C08",
+      "name": "长明",
+      "cost": 3,
+      "prerequisiteAny": [
+        "C07"
+      ],
+      "exclusiveGroup": "capstone",
+      "rule": "每次休息后初始余响为 1"
+    }
+  ]
+}

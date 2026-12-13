@@ -1,0 +1,2362 @@
+{
+  "version": "0.2",
+  "usage": "设计核对与替身输入，禁止直接作为正式配置加载",
+  "source": [
+    "05-敌人与首领.md",
+    "13-八章关卡手册.md"
+  ],
+  "records": [
+    {
+      "spawnId": "01A1-1-1",
+      "group": "01A1",
+      "wave": 1,
+      "enemyId": "E01",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        0,
+        32
+      ]
+    },
+    {
+      "spawnId": "01A2-1-1",
+      "group": "01A2",
+      "wave": 1,
+      "enemyId": "E01",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        12,
+        72
+      ]
+    },
+    {
+      "spawnId": "01A2-1-2",
+      "group": "01A2",
+      "wave": 1,
+      "enemyId": "E01",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        12,
+        72
+      ]
+    },
+    {
+      "spawnId": "01A3-1-1",
+      "group": "01A3",
+      "wave": 1,
+      "enemyId": "E01",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        24,
+        112
+      ]
+    },
+    {
+      "spawnId": "01A3-2-1",
+      "group": "01A3",
+      "wave": 2,
+      "enemyId": "E02",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        24,
+        112
+      ]
+    },
+    {
+      "spawnId": "01B1-1-1",
+      "group": "01B1",
+      "wave": 1,
+      "enemyId": "E02",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        20,
+        180
+      ]
+    },
+    {
+      "spawnId": "01B1-1-2",
+      "group": "01B1",
+      "wave": 1,
+      "enemyId": "E01",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        20,
+        180
+      ]
+    },
+    {
+      "spawnId": "01B2-1-1",
+      "group": "01B2",
+      "wave": 1,
+      "enemyId": "E01",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        0,
+        220
+      ]
+    },
+    {
+      "spawnId": "01B2-1-2",
+      "group": "01B2",
+      "wave": 1,
+      "enemyId": "E02",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        0,
+        220
+      ]
+    },
+    {
+      "spawnId": "01B2-1-3",
+      "group": "01B2",
+      "wave": 1,
+      "enemyId": "E01",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        0,
+        220
+      ]
+    },
+    {
+      "spawnId": "01B3-1-1",
+      "group": "01B3",
+      "wave": 1,
+      "enemyId": "E03",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -16,
+        260
+      ]
+    },
+    {
+      "spawnId": "01C1-1-1",
+      "group": "01C1",
+      "wave": 1,
+      "enemyId": "E01",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -4,
+        328
+      ]
+    },
+    {
+      "spawnId": "01C1-1-2",
+      "group": "01C1",
+      "wave": 1,
+      "enemyId": "E03",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        -4,
+        328
+      ]
+    },
+    {
+      "spawnId": "01C2-1-1",
+      "group": "01C2",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        14,
+        368
+      ]
+    },
+    {
+      "spawnId": "01C3-1-1",
+      "group": "01C3",
+      "wave": 1,
+      "enemyId": "E03",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        0,
+        408
+      ]
+    },
+    {
+      "spawnId": "01C3-1-2",
+      "group": "01C3",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        0,
+        408
+      ]
+    },
+    {
+      "spawnId": "01C3-2-1",
+      "group": "01C3",
+      "wave": 2,
+      "enemyId": "E01",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        0,
+        408
+      ]
+    },
+    {
+      "spawnId": "02A1-1-1",
+      "group": "02A1",
+      "wave": 1,
+      "enemyId": "E03",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        12,
+        32
+      ]
+    },
+    {
+      "spawnId": "02A2-1-1",
+      "group": "02A2",
+      "wave": 1,
+      "enemyId": "E01",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        28,
+        72
+      ]
+    },
+    {
+      "spawnId": "02A2-1-2",
+      "group": "02A2",
+      "wave": 1,
+      "enemyId": "E03",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        28,
+        72
+      ]
+    },
+    {
+      "spawnId": "02A3-1-1",
+      "group": "02A3",
+      "wave": 1,
+      "enemyId": "E03",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        14,
+        112
+      ]
+    },
+    {
+      "spawnId": "02A3-1-2",
+      "group": "02A3",
+      "wave": 1,
+      "enemyId": "E03",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        14,
+        112
+      ]
+    },
+    {
+      "spawnId": "02A3-2-1",
+      "group": "02A3",
+      "wave": 2,
+      "enemyId": "E01",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        14,
+        112
+      ]
+    },
+    {
+      "spawnId": "02B1-1-1",
+      "group": "02B1",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        0,
+        180
+      ]
+    },
+    {
+      "spawnId": "02B1-1-2",
+      "group": "02B1",
+      "wave": 1,
+      "enemyId": "E01",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        0,
+        180
+      ]
+    },
+    {
+      "spawnId": "02B2-1-1",
+      "group": "02B2",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -20,
+        220
+      ]
+    },
+    {
+      "spawnId": "02B2-1-2",
+      "group": "02B2",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        -20,
+        220
+      ]
+    },
+    {
+      "spawnId": "02B3-1-1",
+      "group": "02B3",
+      "wave": 1,
+      "enemyId": "E05",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -28,
+        260
+      ]
+    },
+    {
+      "spawnId": "02C1-1-1",
+      "group": "02C1",
+      "wave": 1,
+      "enemyId": "E03",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -14,
+        328
+      ]
+    },
+    {
+      "spawnId": "02C1-1-2",
+      "group": "02C1",
+      "wave": 1,
+      "enemyId": "E05",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        -14,
+        328
+      ]
+    },
+    {
+      "spawnId": "02C2-1-1",
+      "group": "02C2",
+      "wave": 1,
+      "enemyId": "E05",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        10,
+        368
+      ]
+    },
+    {
+      "spawnId": "02C2-1-2",
+      "group": "02C2",
+      "wave": 1,
+      "enemyId": "E03",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        10,
+        368
+      ]
+    },
+    {
+      "spawnId": "02C2-2-1",
+      "group": "02C2",
+      "wave": 2,
+      "enemyId": "E03",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        10,
+        368
+      ]
+    },
+    {
+      "spawnId": "02C3-1-1",
+      "group": "02C3",
+      "wave": 1,
+      "enemyId": "E09",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        18,
+        408
+      ]
+    },
+    {
+      "spawnId": "03A1-1-1",
+      "group": "03A1",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        0,
+        32
+      ]
+    },
+    {
+      "spawnId": "03A1-1-2",
+      "group": "03A1",
+      "wave": 1,
+      "enemyId": "E02",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        0,
+        32
+      ]
+    },
+    {
+      "spawnId": "03A2-1-1",
+      "group": "03A2",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -24,
+        72
+      ]
+    },
+    {
+      "spawnId": "03A2-1-2",
+      "group": "03A2",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        -24,
+        72
+      ]
+    },
+    {
+      "spawnId": "03A2-1-3",
+      "group": "03A2",
+      "wave": 1,
+      "enemyId": "E02",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        -24,
+        72
+      ]
+    },
+    {
+      "spawnId": "03A3-1-1",
+      "group": "03A3",
+      "wave": 1,
+      "enemyId": "E02",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        -30,
+        112
+      ]
+    },
+    {
+      "spawnId": "03A3-1-2",
+      "group": "03A3",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -30,
+        112
+      ]
+    },
+    {
+      "spawnId": "03A3-2-1",
+      "group": "03A3",
+      "wave": 2,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -30,
+        112
+      ]
+    },
+    {
+      "spawnId": "03B1-1-1",
+      "group": "03B1",
+      "wave": 1,
+      "enemyId": "E05",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -10,
+        180
+      ]
+    },
+    {
+      "spawnId": "03B1-1-2",
+      "group": "03B1",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        -10,
+        180
+      ]
+    },
+    {
+      "spawnId": "03B2-1-1",
+      "group": "03B2",
+      "wave": 1,
+      "enemyId": "E06",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        10,
+        220
+      ]
+    },
+    {
+      "spawnId": "03B3-1-1",
+      "group": "03B3",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        26,
+        260
+      ]
+    },
+    {
+      "spawnId": "03B3-1-2",
+      "group": "03B3",
+      "wave": 1,
+      "enemyId": "E06",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        26,
+        260
+      ]
+    },
+    {
+      "spawnId": "03B3-1-3",
+      "group": "03B3",
+      "wave": 1,
+      "enemyId": "E05",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        26,
+        260
+      ]
+    },
+    {
+      "spawnId": "03C1-1-1",
+      "group": "03C1",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        34,
+        328
+      ]
+    },
+    {
+      "spawnId": "03C1-1-2",
+      "group": "03C1",
+      "wave": 1,
+      "enemyId": "E06",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        34,
+        328
+      ]
+    },
+    {
+      "spawnId": "03C1-2-1",
+      "group": "03C1",
+      "wave": 2,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        34,
+        328
+      ]
+    },
+    {
+      "spawnId": "03C2-1-1",
+      "group": "03C2",
+      "wave": 1,
+      "enemyId": "E06",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        12,
+        368
+      ]
+    },
+    {
+      "spawnId": "03C2-1-2",
+      "group": "03C2",
+      "wave": 1,
+      "enemyId": "E06",
+      "offsetLocal": [
+        -4,
+        8
+      ],
+      "centerXZ": [
+        12,
+        368
+      ]
+    },
+    {
+      "spawnId": "03C2-1-3",
+      "group": "03C2",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        12,
+        368
+      ]
+    },
+    {
+      "spawnId": "03C3-1-1",
+      "group": "03C3",
+      "wave": 1,
+      "enemyId": "E10",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -4,
+        408
+      ]
+    },
+    {
+      "spawnId": "04A1-1-1",
+      "group": "04A1",
+      "wave": 1,
+      "enemyId": "E05",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -10,
+        32
+      ]
+    },
+    {
+      "spawnId": "04A1-1-2",
+      "group": "04A1",
+      "wave": 1,
+      "enemyId": "E03",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        -10,
+        32
+      ]
+    },
+    {
+      "spawnId": "04A2-1-1",
+      "group": "04A2",
+      "wave": 1,
+      "enemyId": "E03",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -26,
+        72
+      ]
+    },
+    {
+      "spawnId": "04A2-1-2",
+      "group": "04A2",
+      "wave": 1,
+      "enemyId": "E05",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        -26,
+        72
+      ]
+    },
+    {
+      "spawnId": "04A2-2-1",
+      "group": "04A2",
+      "wave": 2,
+      "enemyId": "E05",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -26,
+        72
+      ]
+    },
+    {
+      "spawnId": "04A3-1-1",
+      "group": "04A3",
+      "wave": 1,
+      "enemyId": "E05",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -12,
+        112
+      ]
+    },
+    {
+      "spawnId": "04A3-1-2",
+      "group": "04A3",
+      "wave": 1,
+      "enemyId": "E05",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        -12,
+        112
+      ]
+    },
+    {
+      "spawnId": "04B1-1-1",
+      "group": "04B1",
+      "wave": 1,
+      "enemyId": "E06",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        8,
+        180
+      ]
+    },
+    {
+      "spawnId": "04B1-1-2",
+      "group": "04B1",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        8,
+        180
+      ]
+    },
+    {
+      "spawnId": "04B2-1-1",
+      "group": "04B2",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        26,
+        220
+      ]
+    },
+    {
+      "spawnId": "04B3-1-1",
+      "group": "04B3",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        12,
+        260
+      ]
+    },
+    {
+      "spawnId": "04B3-1-2",
+      "group": "04B3",
+      "wave": 1,
+      "enemyId": "E06",
+      "offsetLocal": [
+        -4,
+        8
+      ],
+      "centerXZ": [
+        12,
+        260
+      ]
+    },
+    {
+      "spawnId": "04B3-2-1",
+      "group": "04B3",
+      "wave": 2,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        12,
+        260
+      ]
+    },
+    {
+      "spawnId": "04C1-1-1",
+      "group": "04C1",
+      "wave": 1,
+      "enemyId": "E05",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -6,
+        328
+      ]
+    },
+    {
+      "spawnId": "04C1-1-2",
+      "group": "04C1",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        -6,
+        328
+      ]
+    },
+    {
+      "spawnId": "04C1-1-3",
+      "group": "04C1",
+      "wave": 1,
+      "enemyId": "E05",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        -6,
+        328
+      ]
+    },
+    {
+      "spawnId": "04C2-1-1",
+      "group": "04C2",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        -24,
+        368
+      ]
+    },
+    {
+      "spawnId": "04C2-1-2",
+      "group": "04C2",
+      "wave": 1,
+      "enemyId": "E05",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -24,
+        368
+      ]
+    },
+    {
+      "spawnId": "04C2-2-1",
+      "group": "04C2",
+      "wave": 2,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        -24,
+        368
+      ]
+    },
+    {
+      "spawnId": "04C3-1-1",
+      "group": "04C3",
+      "wave": 1,
+      "enemyId": "E10",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -8,
+        408
+      ]
+    },
+    {
+      "spawnId": "04C3-1-2",
+      "group": "04C3",
+      "wave": 1,
+      "enemyId": "E05",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        -8,
+        408
+      ]
+    },
+    {
+      "spawnId": "05A1-1-1",
+      "group": "05A1",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        18,
+        32
+      ]
+    },
+    {
+      "spawnId": "05A1-1-2",
+      "group": "05A1",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        18,
+        32
+      ]
+    },
+    {
+      "spawnId": "05A2-1-1",
+      "group": "05A2",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        0,
+        72
+      ]
+    },
+    {
+      "spawnId": "05A2-1-2",
+      "group": "05A2",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        -4,
+        8
+      ],
+      "centerXZ": [
+        0,
+        72
+      ]
+    },
+    {
+      "spawnId": "05A2-2-1",
+      "group": "05A2",
+      "wave": 2,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        0,
+        72
+      ]
+    },
+    {
+      "spawnId": "05A3-1-1",
+      "group": "05A3",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -18,
+        112
+      ]
+    },
+    {
+      "spawnId": "05A3-1-2",
+      "group": "05A3",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        -18,
+        112
+      ]
+    },
+    {
+      "spawnId": "05A3-1-3",
+      "group": "05A3",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        -18,
+        112
+      ]
+    },
+    {
+      "spawnId": "05B1-1-1",
+      "group": "05B1",
+      "wave": 1,
+      "enemyId": "E06",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        -32,
+        180
+      ]
+    },
+    {
+      "spawnId": "05B1-1-2",
+      "group": "05B1",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -32,
+        180
+      ]
+    },
+    {
+      "spawnId": "05B2-1-1",
+      "group": "05B2",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -12,
+        220
+      ]
+    },
+    {
+      "spawnId": "05B3-1-1",
+      "group": "05B3",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        6,
+        260
+      ]
+    },
+    {
+      "spawnId": "05B3-1-2",
+      "group": "05B3",
+      "wave": 1,
+      "enemyId": "E06",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        6,
+        260
+      ]
+    },
+    {
+      "spawnId": "05B3-2-1",
+      "group": "05B3",
+      "wave": 2,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        6,
+        260
+      ]
+    },
+    {
+      "spawnId": "05C1-1-1",
+      "group": "05C1",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        24,
+        328
+      ]
+    },
+    {
+      "spawnId": "05C1-1-2",
+      "group": "05C1",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        24,
+        328
+      ]
+    },
+    {
+      "spawnId": "05C2-1-1",
+      "group": "05C2",
+      "wave": 1,
+      "enemyId": "E11",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        0,
+        368
+      ]
+    },
+    {
+      "spawnId": "05C3-1-1",
+      "group": "05C3",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -18,
+        408
+      ]
+    },
+    {
+      "spawnId": "05C3-1-2",
+      "group": "05C3",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        -18,
+        408
+      ]
+    },
+    {
+      "spawnId": "05C3-1-3",
+      "group": "05C3",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        -4,
+        8
+      ],
+      "centerXZ": [
+        -18,
+        408
+      ]
+    },
+    {
+      "spawnId": "05C3-2-1",
+      "group": "05C3",
+      "wave": 2,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -18,
+        408
+      ]
+    },
+    {
+      "spawnId": "06A1-1-1",
+      "group": "06A1",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -16,
+        32
+      ]
+    },
+    {
+      "spawnId": "06A1-1-2",
+      "group": "06A1",
+      "wave": 1,
+      "enemyId": "E02",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        -16,
+        32
+      ]
+    },
+    {
+      "spawnId": "06A2-1-1",
+      "group": "06A2",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        4,
+        72
+      ]
+    },
+    {
+      "spawnId": "06A2-2-1",
+      "group": "06A2",
+      "wave": 2,
+      "enemyId": "E02",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        4,
+        72
+      ]
+    },
+    {
+      "spawnId": "06A2-2-2",
+      "group": "06A2",
+      "wave": 2,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        4,
+        72
+      ]
+    },
+    {
+      "spawnId": "06A3-1-1",
+      "group": "06A3",
+      "wave": 1,
+      "enemyId": "E02",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        20,
+        112
+      ]
+    },
+    {
+      "spawnId": "06A3-1-2",
+      "group": "06A3",
+      "wave": 1,
+      "enemyId": "E02",
+      "offsetLocal": [
+        -4,
+        8
+      ],
+      "centerXZ": [
+        20,
+        112
+      ]
+    },
+    {
+      "spawnId": "06A3-1-3",
+      "group": "06A3",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        20,
+        112
+      ]
+    },
+    {
+      "spawnId": "06B1-1-1",
+      "group": "06B1",
+      "wave": 1,
+      "enemyId": "E06",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        34,
+        180
+      ]
+    },
+    {
+      "spawnId": "06B1-1-2",
+      "group": "06B1",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        34,
+        180
+      ]
+    },
+    {
+      "spawnId": "06B2-1-1",
+      "group": "06B2",
+      "wave": 1,
+      "enemyId": "E09",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        16,
+        220
+      ]
+    },
+    {
+      "spawnId": "06B2-1-2",
+      "group": "06B2",
+      "wave": 1,
+      "enemyId": "E06",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        16,
+        220
+      ]
+    },
+    {
+      "spawnId": "06B3-1-1",
+      "group": "06B3",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -4,
+        260
+      ]
+    },
+    {
+      "spawnId": "06B3-1-2",
+      "group": "06B3",
+      "wave": 1,
+      "enemyId": "E06",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        -4,
+        260
+      ]
+    },
+    {
+      "spawnId": "06B3-2-1",
+      "group": "06B3",
+      "wave": 2,
+      "enemyId": "E09",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -4,
+        260
+      ]
+    },
+    {
+      "spawnId": "06C1-1-1",
+      "group": "06C1",
+      "wave": 1,
+      "enemyId": "E06",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        -24,
+        328
+      ]
+    },
+    {
+      "spawnId": "06C1-1-2",
+      "group": "06C1",
+      "wave": 1,
+      "enemyId": "E09",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -24,
+        328
+      ]
+    },
+    {
+      "spawnId": "06C1-1-3",
+      "group": "06C1",
+      "wave": 1,
+      "enemyId": "E06",
+      "offsetLocal": [
+        -4,
+        8
+      ],
+      "centerXZ": [
+        -24,
+        328
+      ]
+    },
+    {
+      "spawnId": "06C2-1-1",
+      "group": "06C2",
+      "wave": 1,
+      "enemyId": "E09",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -6,
+        368
+      ]
+    },
+    {
+      "spawnId": "06C2-1-2",
+      "group": "06C2",
+      "wave": 1,
+      "enemyId": "E09",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        -6,
+        368
+      ]
+    },
+    {
+      "spawnId": "06C3-1-1",
+      "group": "06C3",
+      "wave": 1,
+      "enemyId": "E11",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        6,
+        408
+      ]
+    },
+    {
+      "spawnId": "06C3-2-1",
+      "group": "06C3",
+      "wave": 2,
+      "enemyId": "E06",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        6,
+        408
+      ]
+    },
+    {
+      "spawnId": "06C3-2-2",
+      "group": "06C3",
+      "wave": 2,
+      "enemyId": "E09",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        6,
+        408
+      ]
+    },
+    {
+      "spawnId": "07A1-1-1",
+      "group": "07A1",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        0,
+        32
+      ]
+    },
+    {
+      "spawnId": "07A1-1-2",
+      "group": "07A1",
+      "wave": 1,
+      "enemyId": "E05",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        0,
+        32
+      ]
+    },
+    {
+      "spawnId": "07A1-1-3",
+      "group": "07A1",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        0,
+        32
+      ]
+    },
+    {
+      "spawnId": "07A2-1-1",
+      "group": "07A2",
+      "wave": 1,
+      "enemyId": "E05",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        24,
+        72
+      ]
+    },
+    {
+      "spawnId": "07A2-1-2",
+      "group": "07A2",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        24,
+        72
+      ]
+    },
+    {
+      "spawnId": "07A2-2-1",
+      "group": "07A2",
+      "wave": 2,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        24,
+        72
+      ]
+    },
+    {
+      "spawnId": "07A2-2-2",
+      "group": "07A2",
+      "wave": 2,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        24,
+        72
+      ]
+    },
+    {
+      "spawnId": "07A3-1-1",
+      "group": "07A3",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        0,
+        112
+      ]
+    },
+    {
+      "spawnId": "07A3-1-2",
+      "group": "07A3",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        0,
+        112
+      ]
+    },
+    {
+      "spawnId": "07B1-1-1",
+      "group": "07B1",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        -24,
+        180
+      ]
+    },
+    {
+      "spawnId": "07B1-1-2",
+      "group": "07B1",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -24,
+        180
+      ]
+    },
+    {
+      "spawnId": "07B2-1-1",
+      "group": "07B2",
+      "wave": 1,
+      "enemyId": "E10",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        0,
+        220
+      ]
+    },
+    {
+      "spawnId": "07B2-1-2",
+      "group": "07B2",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        0,
+        220
+      ]
+    },
+    {
+      "spawnId": "07B3-1-1",
+      "group": "07B3",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        24,
+        260
+      ]
+    },
+    {
+      "spawnId": "07B3-1-2",
+      "group": "07B3",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        24,
+        260
+      ]
+    },
+    {
+      "spawnId": "07B3-2-1",
+      "group": "07B3",
+      "wave": 2,
+      "enemyId": "E10",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        24,
+        260
+      ]
+    },
+    {
+      "spawnId": "07C1-1-1",
+      "group": "07C1",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        0,
+        328
+      ]
+    },
+    {
+      "spawnId": "07C1-1-2",
+      "group": "07C1",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        0,
+        328
+      ]
+    },
+    {
+      "spawnId": "07C1-1-3",
+      "group": "07C1",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        4,
+        5
+      ],
+      "centerXZ": [
+        0,
+        328
+      ]
+    },
+    {
+      "spawnId": "07C2-1-1",
+      "group": "07C2",
+      "wave": 1,
+      "enemyId": "E12",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -24,
+        368
+      ]
+    },
+    {
+      "spawnId": "07C3-1-1",
+      "group": "07C3",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        0,
+        408
+      ]
+    },
+    {
+      "spawnId": "07C3-1-2",
+      "group": "07C3",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        0,
+        408
+      ]
+    },
+    {
+      "spawnId": "07C3-2-1",
+      "group": "07C3",
+      "wave": 2,
+      "enemyId": "E12",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        0,
+        408
+      ]
+    },
+    {
+      "spawnId": "07C3-2-2",
+      "group": "07C3",
+      "wave": 2,
+      "enemyId": "E04",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        0,
+        408
+      ]
+    },
+    {
+      "spawnId": "08A1-1-1",
+      "group": "08A1",
+      "wave": 1,
+      "enemyId": "E03",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -20,
+        32
+      ]
+    },
+    {
+      "spawnId": "08A1-1-2",
+      "group": "08A1",
+      "wave": 1,
+      "enemyId": "E06",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        -20,
+        32
+      ]
+    },
+    {
+      "spawnId": "08A2-1-1",
+      "group": "08A2",
+      "wave": 1,
+      "enemyId": "E03",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -4,
+        72
+      ]
+    },
+    {
+      "spawnId": "08A2-1-2",
+      "group": "08A2",
+      "wave": 1,
+      "enemyId": "E06",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        -4,
+        72
+      ]
+    },
+    {
+      "spawnId": "08A2-2-1",
+      "group": "08A2",
+      "wave": 2,
+      "enemyId": "E10",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -4,
+        72
+      ]
+    },
+    {
+      "spawnId": "08A3-1-1",
+      "group": "08A3",
+      "wave": 1,
+      "enemyId": "E10",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        12,
+        112
+      ]
+    },
+    {
+      "spawnId": "08A3-1-2",
+      "group": "08A3",
+      "wave": 1,
+      "enemyId": "E03",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        12,
+        112
+      ]
+    },
+    {
+      "spawnId": "08B1-1-1",
+      "group": "08B1",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        28,
+        180
+      ]
+    },
+    {
+      "spawnId": "08B1-1-2",
+      "group": "08B1",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        28,
+        180
+      ]
+    },
+    {
+      "spawnId": "08B1-1-3",
+      "group": "08B1",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        28,
+        180
+      ]
+    },
+    {
+      "spawnId": "08B2-1-1",
+      "group": "08B2",
+      "wave": 1,
+      "enemyId": "E11",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        8,
+        220
+      ]
+    },
+    {
+      "spawnId": "08B2-1-2",
+      "group": "08B2",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        -4,
+        8
+      ],
+      "centerXZ": [
+        8,
+        220
+      ]
+    },
+    {
+      "spawnId": "08B3-1-1",
+      "group": "08B3",
+      "wave": 1,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -12,
+        260
+      ]
+    },
+    {
+      "spawnId": "08B3-1-2",
+      "group": "08B3",
+      "wave": 1,
+      "enemyId": "E07",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        -12,
+        260
+      ]
+    },
+    {
+      "spawnId": "08B3-2-1",
+      "group": "08B3",
+      "wave": 2,
+      "enemyId": "E11",
+      "offsetLocal": [
+        4,
+        8
+      ],
+      "centerXZ": [
+        -12,
+        260
+      ]
+    },
+    {
+      "spawnId": "08B3-2-2",
+      "group": "08B3",
+      "wave": 2,
+      "enemyId": "E04",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -12,
+        260
+      ]
+    },
+    {
+      "spawnId": "08C1-1-1",
+      "group": "08C1",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -28,
+        328
+      ]
+    },
+    {
+      "spawnId": "08C1-1-2",
+      "group": "08C1",
+      "wave": 1,
+      "enemyId": "E05",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        -28,
+        328
+      ]
+    },
+    {
+      "spawnId": "08C1-1-3",
+      "group": "08C1",
+      "wave": 1,
+      "enemyId": "E08",
+      "offsetLocal": [
+        4,
+        5
+      ],
+      "centerXZ": [
+        -28,
+        328
+      ]
+    },
+    {
+      "spawnId": "08C2-1-1",
+      "group": "08C2",
+      "wave": 1,
+      "enemyId": "E12",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -8,
+        368
+      ]
+    },
+    {
+      "spawnId": "08C2-2-1",
+      "group": "08C2",
+      "wave": 2,
+      "enemyId": "E08",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        -8,
+        368
+      ]
+    },
+    {
+      "spawnId": "08C2-2-2",
+      "group": "08C2",
+      "wave": 2,
+      "enemyId": "E05",
+      "offsetLocal": [
+        -4,
+        4
+      ],
+      "centerXZ": [
+        -8,
+        368
+      ]
+    },
+    {
+      "spawnId": "08C2-2-3",
+      "group": "08C2",
+      "wave": 2,
+      "enemyId": "E12",
+      "offsetLocal": [
+        4,
+        5
+      ],
+      "centerXZ": [
+        -8,
+        368
+      ]
+    },
+    {
+      "spawnId": "08C3-1-1",
+      "group": "08C3",
+      "wave": 1,
+      "enemyId": "E12",
+      "offsetLocal": [
+        0,
+        3
+      ],
+      "centerXZ": [
+        0,
+        408
+      ]
+    }
+  ]
+}

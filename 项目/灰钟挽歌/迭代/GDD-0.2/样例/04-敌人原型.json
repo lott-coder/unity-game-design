@@ -1,0 +1,155 @@
+{
+  "version": "0.2",
+  "usage": "策划样例，禁止直接当正式产物加载",
+  "source": [
+    "05-敌人与首领.md"
+  ],
+  "records": [
+    {
+      "enemyId": "E01",
+      "name": "低帽守门人",
+      "rank": "ordinary",
+      "hp": 280,
+      "staggerMax": 55,
+      "pattern": [
+        "a"
+      ],
+      "hint": "实环闭合时接招，软前摇可抢攻"
+    },
+    {
+      "enemyId": "E02",
+      "name": "披巾引灯人",
+      "rank": "ordinary",
+      "hp": 210,
+      "staggerMax": 42,
+      "pattern": [
+        "d"
+      ],
+      "hint": "侧移避开光斑，近身时它后撤"
+    },
+    {
+      "enemyId": "E03",
+      "name": "驼背矿工",
+      "rank": "ordinary",
+      "hp": 420,
+      "staggerMax": 80,
+      "pattern": [
+        "b",
+        "a"
+      ],
+      "hint": "高抬后晚落，不跟随第一声摆动"
+    },
+    {
+      "enemyId": "E04",
+      "name": "高领巡夜人",
+      "rank": "ordinary",
+      "hp": 350,
+      "staggerMax": 66,
+      "pattern": [
+        "c",
+        "a"
+      ],
+      "hint": "短短两拍，第一拍成功仍要读第二拍"
+    },
+    {
+      "enemyId": "E05",
+      "name": "扛幡人",
+      "rank": "ordinary",
+      "hp": 390,
+      "staggerMax": 72,
+      "pattern": [
+        "e",
+        "a"
+      ],
+      "hint": "看到裂叉放弃格挡"
+    },
+    {
+      "enemyId": "E06",
+      "name": "白袖祷者",
+      "rank": "ordinary",
+      "hp": 240,
+      "staggerMax": 50,
+      "pattern": [
+        "f",
+        "d"
+      ],
+      "hint": "先离开圆区，再判断朝谁靠近"
+    },
+    {
+      "enemyId": "E07",
+      "name": "倒面抄写员",
+      "rank": "ordinary",
+      "hp": 330,
+      "staggerMax": 65,
+      "pattern": [
+        "d",
+        "c"
+      ],
+      "hint": "远处点名，靠近改短连段"
+    },
+    {
+      "enemyId": "E08",
+      "name": "铁衣守墓人",
+      "rank": "ordinary",
+      "hp": 520,
+      "staggerMax": 95,
+      "pattern": [
+        "b",
+        "e"
+      ],
+      "hint": "双环与裂叉共用起势，末段轮廓区分"
+    },
+    {
+      "enemyId": "E09",
+      "name": "黑纱执事",
+      "rank": "elite",
+      "hp": 820,
+      "staggerMax": 120,
+      "pattern": [
+        "c",
+        "b",
+        "a"
+      ],
+      "hint": "快转慢，别连续抢按"
+    },
+    {
+      "enemyId": "E10",
+      "name": "拖钟役",
+      "rank": "elite",
+      "hp": 950,
+      "staggerMax": 135,
+      "pattern": [
+        "e",
+        "b",
+        "f"
+      ],
+      "hint": "控距，引开地面危险再贴身"
+    },
+    {
+      "enemyId": "E11",
+      "name": "双面司祭",
+      "rank": "elite",
+      "hp": 780,
+      "staggerMax": 105,
+      "pattern": [
+        "d",
+        "f",
+        "c"
+      ],
+      "hint": "绕遮挡接近，脚下预警仍要走"
+    },
+    {
+      "enemyId": "E12",
+      "name": "失名骑士",
+      "rank": "elite",
+      "hp": 1100,
+      "staggerMax": 150,
+      "pattern": [
+        "b",
+        "c",
+        "e"
+      ],
+      "hint": "把余响留给迟拍，失衡将满再换式"
+    }
+  ]
+}

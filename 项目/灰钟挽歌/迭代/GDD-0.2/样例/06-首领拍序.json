@@ -1,0 +1,163 @@
+{
+  "version": "0.2",
+  "usage": "策划样例，禁止直接当正式产物加载",
+  "source": [
+    "05-敌人与首领.md"
+  ],
+  "records": [
+    {
+      "bossId": "B01",
+      "name": "守钟人赫岑",
+      "hp": 3600,
+      "staggerMax": 120,
+      "phaseOne": [
+        "H1",
+        "H2",
+        "H1",
+        "H3"
+      ],
+      "phaseTwo": [
+        "H5",
+        "H2",
+        "H3",
+        "H1"
+      ],
+      "ranged": "H4",
+      "note": "入场强制 H1，第二阶段近身首招 H5"
+    },
+    {
+      "bossId": "B02",
+      "name": "背炉人",
+      "hp": 4300,
+      "staggerMax": 130,
+      "phaseOne": [
+        "J",
+        "L",
+        "J"
+      ],
+      "phaseTwo": [
+        "L",
+        "U2",
+        "K",
+        "J"
+      ],
+      "ranged": "N",
+      "note": "在迟拍后找安全半场"
+    },
+    {
+      "bossId": "B03",
+      "name": "缝帆母",
+      "hp": 4800,
+      "staggerMax": 135,
+      "phaseOne": [
+        "K",
+        "J",
+        "M"
+      ],
+      "phaseTwo": [
+        "K",
+        "U3",
+        "O",
+        "J"
+      ],
+      "ranged": "N",
+      "note": "观察第二次落点"
+    },
+    {
+      "bossId": "B04",
+      "name": "渡口判官",
+      "hp": 5400,
+      "staggerMax": 145,
+      "phaseOne": [
+        "L",
+        "M",
+        "J"
+      ],
+      "phaseTwo": [
+        "U4",
+        "K",
+        "M",
+        "O"
+      ],
+      "ranged": "N",
+      "note": "由横移切到进圈"
+    },
+    {
+      "bossId": "B05",
+      "name": "盲抄者",
+      "hp": 5900,
+      "staggerMax": 150,
+      "phaseOne": [
+        "O",
+        "K",
+        "J"
+      ],
+      "phaseTwo": [
+        "O",
+        "U5",
+        "L",
+        "K"
+      ],
+      "ranged": "N",
+      "note": "把真假提示拆开"
+    },
+    {
+      "bossId": "B06",
+      "name": "林中送葬人",
+      "hp": 6400,
+      "staggerMax": 160,
+      "phaseOne": [
+        "M",
+        "J",
+        "O"
+      ],
+      "phaseTwo": [
+        "K",
+        "U6",
+        "L",
+        "M"
+      ],
+      "ranged": "N",
+      "note": "预留走位通道"
+    },
+    {
+      "bossId": "B07",
+      "name": "沉街司祭",
+      "hp": 6900,
+      "staggerMax": 170,
+      "phaseOne": [
+        "K",
+        "L",
+        "O"
+      ],
+      "phaseTwo": [
+        "U7",
+        "O",
+        "M",
+        "J"
+      ],
+      "ranged": "N",
+      "note": "临时改变安全方向"
+    },
+    {
+      "bossId": "B08",
+      "name": "第八敲钟人",
+      "hp": 7800,
+      "staggerMax": 180,
+      "phaseOne": [
+        "J",
+        "O",
+        "M",
+        "K"
+      ],
+      "phaseTwo": [
+        "U8",
+        "L",
+        "K",
+        "O"
+      ],
+      "ranged": "N",
+      "note": "复习整套守与避"
+    }
+  ]
+}

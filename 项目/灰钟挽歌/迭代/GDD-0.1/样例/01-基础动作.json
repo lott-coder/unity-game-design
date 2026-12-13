@@ -1,0 +1,250 @@
+{
+  "version": "0.1",
+  "usage": "策划样例，禁止直接当正式产物加载",
+  "source": [
+    "02-操作镜头与弹反.md",
+    "03-武器与技能.md"
+  ],
+  "records": [
+    {
+      "actionId": "W1_L1",
+      "weaponId": "W1",
+      "name": "祷剑",
+      "totalTicks": 28,
+      "activeInclusive": [
+        [
+          9,
+          11
+        ]
+      ],
+      "damagePer10000": 8500,
+      "stagger": 10,
+      "staminaCost": 10
+    },
+    {
+      "actionId": "W1_L2",
+      "weaponId": "W1",
+      "name": "祷剑",
+      "totalTicks": 30,
+      "activeInclusive": [
+        [
+          11,
+          13
+        ]
+      ],
+      "damagePer10000": 9500,
+      "stagger": 12,
+      "staminaCost": 11
+    },
+    {
+      "actionId": "W1_L3",
+      "weaponId": "W1",
+      "name": "祷剑",
+      "totalTicks": 38,
+      "activeInclusive": [
+        [
+          15,
+          17
+        ]
+      ],
+      "damagePer10000": 13000,
+      "stagger": 18,
+      "staminaCost": 14
+    },
+    {
+      "actionId": "W1_H",
+      "weaponId": "W1",
+      "name": "祷剑",
+      "totalTicks": 52,
+      "activeInclusive": [
+        [
+          24,
+          26
+        ]
+      ],
+      "damagePer10000": 17500,
+      "stagger": 28,
+      "staminaCost": 22
+    },
+    {
+      "actionId": "W2_L1",
+      "weaponId": "W2",
+      "name": "双刃",
+      "totalTicks": 22,
+      "activeInclusive": [
+        [
+          6,
+          8
+        ]
+      ],
+      "damagePer10000": 5500,
+      "stagger": 6,
+      "staminaCost": 7
+    },
+    {
+      "actionId": "W2_L2",
+      "weaponId": "W2",
+      "name": "双刃",
+      "totalTicks": 24,
+      "activeInclusive": [
+        [
+          7,
+          9
+        ]
+      ],
+      "damagePer10000": 6000,
+      "stagger": 7,
+      "staminaCost": 7
+    },
+    {
+      "actionId": "W2_L3",
+      "weaponId": "W2",
+      "name": "双刃",
+      "totalTicks": 30,
+      "activeInclusive": [
+        [
+          11,
+          13
+        ]
+      ],
+      "damagePer10000": 9500,
+      "stagger": 12,
+      "staminaCost": 10
+    },
+    {
+      "actionId": "W2_H",
+      "weaponId": "W2",
+      "name": "双刃",
+      "totalTicks": 39,
+      "activeInclusive": [
+        [
+          17,
+          19
+        ]
+      ],
+      "damagePer10000": 13000,
+      "stagger": 17,
+      "staminaCost": 16
+    },
+    {
+      "actionId": "W3_L1",
+      "weaponId": "W3",
+      "name": "钟槌",
+      "totalTicks": 40,
+      "activeInclusive": [
+        [
+          16,
+          18
+        ]
+      ],
+      "damagePer10000": 12000,
+      "stagger": 17,
+      "staminaCost": 15
+    },
+    {
+      "actionId": "W3_L2",
+      "weaponId": "W3",
+      "name": "钟槌",
+      "totalTicks": 44,
+      "activeInclusive": [
+        [
+          19,
+          21
+        ]
+      ],
+      "damagePer10000": 13500,
+      "stagger": 20,
+      "staminaCost": 17
+    },
+    {
+      "actionId": "W3_L3",
+      "weaponId": "W3",
+      "name": "钟槌",
+      "totalTicks": 52,
+      "activeInclusive": [
+        [
+          23,
+          25
+        ]
+      ],
+      "damagePer10000": 16500,
+      "stagger": 26,
+      "staminaCost": 20
+    },
+    {
+      "actionId": "W3_H",
+      "weaponId": "W3",
+      "name": "钟槌",
+      "totalTicks": 68,
+      "activeInclusive": [
+        [
+          34,
+          36
+        ]
+      ],
+      "damagePer10000": 23000,
+      "stagger": 42,
+      "staminaCost": 32
+    },
+    {
+      "actionId": "W4_L1",
+      "weaponId": "W4",
+      "name": "长镰",
+      "totalTicks": 34,
+      "activeInclusive": [
+        [
+          13,
+          15
+        ]
+      ],
+      "damagePer10000": 9000,
+      "stagger": 11,
+      "staminaCost": 12
+    },
+    {
+      "actionId": "W4_L2",
+      "weaponId": "W4",
+      "name": "长镰",
+      "totalTicks": 38,
+      "activeInclusive": [
+        [
+          16,
+          18
+        ]
+      ],
+      "damagePer10000": 10000,
+      "stagger": 13,
+      "staminaCost": 13
+    },
+    {
+      "actionId": "W4_L3",
+      "weaponId": "W4",
+      "name": "长镰",
+      "totalTicks": 46,
+      "activeInclusive": [
+        [
+          21,
+          23
+        ]
+      ],
+      "damagePer10000": 14000,
+      "stagger": 18,
+      "staminaCost": 16
+    },
+    {
+      "actionId": "W4_H",
+      "weaponId": "W4",
+      "name": "长镰",
+      "totalTicks": 56,
+      "activeInclusive": [
+        [
+          28,
+          30
+        ]
+      ],
+      "damagePer10000": 18000,
+      "stagger": 26,
+      "staminaCost": 24
+    }
+  ]
+}

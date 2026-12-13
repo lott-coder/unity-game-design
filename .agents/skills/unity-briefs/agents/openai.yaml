@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 策划拆单"
+  short_description: "按玩家体验和岗位职责拆分需求，写可直接发给程序或美术的对话提示词"
+  default_prompt: "使用 $unity-briefs 分析这段需求，按负责人和依赖写成简短的程序与美术对话提示词。"
