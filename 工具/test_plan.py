@@ -92,6 +92,49 @@ class PlannerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "同时写入"):
             check(self.folder)
 
+    def test_normalized_duplicate_despite_dependency(self):
+        self.change("分工.md", "动作交接清单", r"Assets\UI\.\Face.prefab")
+        self.change("分工.md", "目标动画资源", "`assets/UI/Old/../FACE.prefab`")
+        with self.assertRaisesRegex(ValueError, "A01 与 P04 同时写入"):
+            check(self.folder)
+
+    def test_parallel_directory_overlap_in_reverse_order(self):
+        self.change("分工.md", "生成器", "assets/UI/Buttons/Claim.prefab")
+        self.change("分工.md", "行为状态", r"Assets\UI")
+        with self.assertRaisesRegex(ValueError, "P02.*P01.*Claim.prefab.*重叠"):
+            check(self.folder)
+
+    def test_quoted_paths_with_spaces(self):
+        self.change("分工.md", "生成器", "`Game Art/Actors/`")
+        self.change("分工.md", "行为状态", "`Game Art/Actors/Body.fbx`")
+        with self.assertRaisesRegex(ValueError, "P01.*P02.*重叠"):
+            check(self.folder)
+
+    def test_directory_handoff_transitive_dependency_both_directions(self):
+        self.change("分工.md", "动作交接清单", "Art/Models/、Runtime/State/Init.cs")
+        self.change("分工.md", "主敌人预制体", "Art/Models/Enemy.prefab、Runtime/State/")
+        result = check(self.folder)
+        self.assertEqual(result.count("A01 先交，P05 再写"), 2)
+
+    def test_distinguishes_sibling_names_and_scope_notes(self):
+        self.change("分工.md", "生成器", "Assets/UI/、Assets/Actors/ 下角色")
+        self.change("分工.md", "行为状态", "Assets/UI2/Image.png、Assets/Actors/B.fbx")
+        self.assertNotIn("目录交接", check(self.folder))
+
+    def test_same_person_warnings_use_actual_dependencies(self):
+        self.change("分工.md", "生成 Session", "动画美术")
+        self.change("分工.md", "装配 Session", "动画美术")
+        result = check(self.folder)
+        self.assertIn("P01、P02、P03、A01 ／ P04 ／ P05", result)
+        self.assertIn("「动画美术」的 P01、A01", result)
+        self.assertEqual(result.count("是否需要错开"), 1)
+
+    def test_different_levels_do_not_imply_handoff(self):
+        self.change("分工.md", "生成器", "Assets")
+        self.change("分工.md", "目标动画资源", "Assets/Enemy/Run.anim")
+        with self.assertRaisesRegex(ValueError, "P01.*P04.*重叠"):
+            check(self.folder)
+
     def test_missing_dependency(self):
         self.change("分工.md", "| A01 | 目标动画资源", "| A99 | 目标动画资源")
         with self.assertRaisesRegex(ValueError, "前置不存在"):

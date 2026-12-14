@@ -6,6 +6,8 @@
 
 ## 已交付可玩版
 
+- [驮春记](驮春记/项目卡.md)　单机 3D 山野动作 RPG，[Windows 启动](D:/やりたい放題/驮春记/启动驮春记.lnk)，[交付范围](../change/驮春记/整案/2026-12-14-Windows试玩版.md)
+
 - [潮痕放映社](潮痕放映社/项目卡.md)　中文 3D 回合制短篇，[Windows 启动](D:/Learning/Unity/潮痕放映社/Builds/Windows/潮痕放映社.exe)，[交付范围](../change/潮痕放映社/整案/2026-12-14-Windows可玩版.md)
 
 - [逆晓列车](逆晓列车/项目卡.md)　PC 单机动漫热血 3D ACT，[Windows 开始游戏](D:/Learning/Unity/逆晓列车/逆晓列车.lnk)，[制作与验证范围](../change/逆晓列车/整案/2026-12-13-本地可玩版.md)

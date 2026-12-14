@@ -1,13 +1,15 @@
 """在策划目录内新建迭代、检查任务表或输出一张提示词。不会发送消息。"""
 import argparse
+import ntpath
 import re
 from graphlib import CycleError, TopologicalSorter
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "模板"
 CARD_ID = re.compile(r"[PA][0-9]{2,}")
 ROLES = {"P": "程序", "A": "美术"}
+UNITY_ROOTS = {"assets", "packages", "projectsettings"}
 
 
 def read(path):
@@ -95,6 +97,62 @@ def items(value):
     return [item.strip() for item in re.split("[、，,]", value)]
 
 
+def resource_key(resource):
+    """只做词法比较。带说明的范围保留原意，不访问工程或解析联接。"""
+    quoted = len(resource) >= 2 and resource.startswith("`") and resource.endswith("`")
+    name = (resource[1:-1].strip() if quoted else resource).replace("\\", "/")
+    if not quoted and (re.search(r"\s", name) or ("/" not in name and name.casefold() not in UNITY_ROOTS)):
+        return name.casefold(), None, False
+    path = PureWindowsPath(ntpath.normpath(name))
+    if not path.parts:
+        raise ValueError(f"请明确独占写入范围 {resource}")
+    directory = quoted or name.endswith("/") or path.parts[0].casefold() in UNITY_ROOTS
+    return path.as_posix().casefold(), path, directory
+
+
+def depends_on(tasks, code, target):
+    """遇到实际重叠时才回溯，避免给每张单保存整条上游链。"""
+    todo, seen = [code], {code}
+    while todo:
+        for parent in tasks[todo.pop()]:
+            if parent == target:
+                return True
+            if parent not in seen:
+                seen.add(parent)
+                todo.append(parent)
+    return False
+
+
+def handoffs(tasks, people, paths, directories):
+    """按依赖分组，保留跨组也能独立准备的任务。"""
+    try:
+        order = list(TopologicalSorter(tasks).static_order())
+    except CycleError as exc:
+        raise ValueError("循环依赖 " + " → ".join(exc.args[1])) from exc
+    level, groups, previous, notes = {}, {}, {}, []
+    for code in order:
+        level[code] = 1 + max((level[p] for p in tasks[code]), default=0)
+        groups.setdefault(level[code], []).append(code)
+        person = people[code]
+        other = previous.get(person.casefold())
+        if other and not depends_on(tasks, code, other):
+            notes.append(f"请核对「{person}」的 {other}、{code} 是否需要错开。")
+        previous[person.casefold()] = code
+
+    for code, path in paths:
+        for parent in path.parents:
+            other = directories.get(parent)
+            if not other or code == other:
+                continue
+            first, second = (other, code) if level[other] < level[code] else (code, other)
+            if not depends_on(tasks, second, first):
+                raise ValueError(f"{other} 独占 {parent.as_posix()}/，与 {code} 写入 "
+                                 f"{path.as_posix()} 重叠，请划分范围或明确交接前置")
+            notes.append(f"{path.as_posix()} 涉及目录交接，{first} 先交，{second} 再写。")
+    layers = " ／ ".join("、".join(groups[n]) for n in sorted(groups))
+    return "\n".join([f"交接分层（同层无先后依赖，各单只需等自己的前置）　{layers}", *notes])
+
+
 def prompt(folder, code, workflow_root=None):
     check_id(code)
     body = read(folder / "派单" / f"{code}.md").strip()
@@ -121,7 +179,8 @@ def prompt(folder, code, workflow_root=None):
 def check(folder):
     fr = identifiers(folder / "系统设计.md", "FR")
     ac = identifiers(folder / "验收.md", "AC")
-    tasks, writers = {}, {}
+    tasks, writers, people = {}, {}, {}
+    paths, directories = [], {}
     covered_fr, covered_ac = set(), set()
     for n, cells in rows(folder / "分工.md"):
         if not CARD_ID.fullmatch(cells[0]):
@@ -134,13 +193,18 @@ def check(folder):
         if "【" in "".join(cells):
             raise ValueError(f"{code} 分工表未填写完整")
         tasks[code] = [] if prior == "-" else items(prior)
+        people[code] = person
         for resource in items(owned):
-            key = resource.casefold().replace("\\", "/")
+            key, path, directory = resource_key(resource)
             if not key or key == "-":
                 raise ValueError(f"{code} 需要说明独占交付物")
             if key in writers:
                 raise ValueError(f"{writers[key]} 与 {code} 同时写入 {resource}")
             writers[key] = code
+            if path is not None:
+                paths.append((code, path))
+                if directory:
+                    directories[path] = code
         covered_fr.update(items(requirements))
         covered_ac.update(items(tests))
     if not tasks:
@@ -156,11 +220,8 @@ def check(folder):
     for defined, covered in ((fr, covered_fr), (ac, covered_ac)):
         if defined != covered:
             raise ValueError(f"未覆盖 {sorted(defined - covered)}，未定义 {sorted(covered - defined)}")
-    try:
-        order = list(TopologicalSorter(tasks).static_order())
-    except CycleError as exc:
-        raise ValueError("循环依赖 " + " → ".join(exc.args[1])) from exc
-    return f"结构检查通过，{len(fr)} 项需求，{len(ac)} 个场景，{len(tasks)} 张单。可行交接顺序之一为 " + "、".join(order)
+    summary = handoffs(tasks, people, paths, directories)
+    return f"结构检查通过，{len(fr)} 项需求，{len(ac)} 个场景，{len(tasks)} 张单。\n{summary}"
 
 
 def main():
