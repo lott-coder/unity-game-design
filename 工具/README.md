@@ -1,8 +1,36 @@
-# 策划单据与试玩分析工具
+# 策划工具
 
-可选用 Python 3.9 及以上版本，只依赖标准库。在工作区根目录运行。只读本地资料、生成新模板或打印文本，工具没有发消息、调用 Unity 或写工程档案的功能。
+在工作区根目录按需运行，Python 3.9 及以上，只用标准库。工具不发消息、不调用 Unity、不写工程档案。除显式选择缓存或创建模板，以下查询不写文件。
 
 本机若 `python` 指向 WindowsApps 且返回 9009，可用 Codex 自带解释器。在 PowerShell 中把示例开头的 `python` 换成 `& "$env:USERPROFILE\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"`，无需改全局环境。
+
+## 章节检索
+
+已知位置时直接读原文或用 `read`。给出完整标题、单个规则号或行号，返回原文、实际行范围与源文件 SHA-256。标题重复时改用行号。引用前确认结果仍对应当前文件。
+
+```powershell
+python -B -X utf8 工具/lookup.py read 项目/灰钟挽歌/项目卡.md 当前状态
+python -B -X utf8 工具/lookup.py read spec/驮春记/春种与实战.md R5
+python -B -X utf8 工具/lookup.py read spec/驮春记/春种与实战.md L50-L51
+```
+
+不知道位置时用 `find`。默认只查一个项目的卡片及规格。「工作台」查常驻约定、规范、拆单技能和工作台规格。经验、历史、指定迭代分开选。多个关键词需在同段命中，允许上级标题提供部分词。结果优先给标题匹配，默认至多 5 条。摘录可能截断，仅用于定位。
+
+```powershell
+python -B -X utf8 工具/lookup.py find 驮春记 霜冠鹿 锁定
+python -B -X utf8 工具/lookup.py find 工作台 回传 --limit 2
+python -B -X utf8 工具/lookup.py find 潮痕放映社 连续 片盘 --area knowledge
+python -B -X utf8 工具/lookup.py find 驮春记 封冻 --area change
+python -B -X utf8 工具/lookup.py find 灰钟挽歌 对象池 --iteration R03-动作反馈与复用 --index
+```
+
+仅反复搜索多篇资料时考虑 `--index`。本地标题索引按项目和查询范围隔离在 `.vector-index/headings-v1/`。每次核对索引校验值与范围内 Markdown 源文件哈希，重新解析新增或变化的标题，移除已删条目。索引不保存正文，关键词仍查当次原文。缓存不可用时提示并退回原文，源文件不可读时停止，不用旧结果。小范围直接读通常更省事。概念不明确时先看[问题导航](../knowledge/README.md)。
+
+## 导航检查
+
+`python -B -X utf8 工具/check_docs.py` 只读检查当前入口、规范、模板、示例、项目卡、技能、知识和规格。检查本地相对链接、标题与行号、模块内重复 R 编号、规则链接、变更依据、目录漏项及项目卡与索引的交付标记。项目卡「当前状态」首条变更链接与项目索引同一行的交付链接对应。新项目未发布时可同时留空。变更列表含其他较新的决定时仅提示。
+
+加 `--duplicates` 提示不同规范中相似的长段落。提示交由策划判断，结构错误才返回非零。检查仅解析本工作区常用 Markdown 写法，无法判定语义一致性。历史正文和旧迭代不批量展开，外部链接、工程文件和岗位会话不核验。
 
 ## 先试读示例
 
