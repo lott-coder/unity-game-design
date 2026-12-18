@@ -64,6 +64,21 @@ class LookupTests(Workspace):
         self.assertFalse(lookup.find(self.root, "春", ["命中", "靠墙"]))
         self.assertFalse((self.root / ".vector-index").exists())
 
+    def test_workbench_finds_only_local_unity_skill_entries(self):
+        self.write("AGENTS.md", "常驻约定")
+        self.write(".agents/skills/unrelated/SKILL.md", "技能范围")
+        self.write(".agents/skills/unity-design/references/例子.md", "技能范围")
+        expected = set()
+        for name in ("unity-briefs", "unity-design", "unity-research"):
+            path = f".agents/skills/{name}/SKILL.md"
+            self.write(path, f"# {name}\n技能范围")
+            expected.add(path)
+            hits = lookup.find(self.root, "工作台", ["技能范围"], index=True)
+            self.assertEqual({hit.split("#")[0] for hit in hits}, expected)
+        self.assertEqual(hits, lookup.find(self.root, "工作台", ["技能范围"]))
+        self.assertFalse(lookup.find(self.root, "春", ["技能范围"]))
+        self.assertFalse(lookup.find(self.root, "工作台", ["技能范围"], area="knowledge"))
+
     def test_boundaries_and_limit(self):
         for project in ("../春", "春/迭代", "春\\迭代", "..", "", "*", "D:"):
             with self.subTest(project=project), self.assertRaises(ValueError):

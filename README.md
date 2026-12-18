@@ -1,13 +1,14 @@
 # Unity 资深策划工作台
 
-用自然语言说明项目和需要的结果即可。日常建议、起草和跟进用对话，明确授权后才派发。
+用自然语言说明项目和需要的结果即可。只问建议或进度就直接答。按需选用[策划设计](.agents/skills/unity-design/SKILL.md)、[需求派发](.agents/skills/unity-briefs/SKILL.md)或[专项研究](.agents/skills/unity-research/SKILL.md)，无需手动切换。已有方案可以直接起草，明确授权后才派发。
 
 | 现在要做什么 | 从哪里开始 |
 | --- | --- |
 | 接续已有项目 | [项目索引](项目/README.md) → 项目卡「当前状态」 |
 | 定玩法或改规则 | [现行规格](spec/README.md) · [按任务选交付物](规范/策划工作.md#选交付物) |
+| 给已有版本加内容 | [扩版与续玩](knowledge/工作台/扩版与续玩.md) · [成长和关卡难度](knowledge/工作台/关卡节奏与难度.md) |
 | 查原因或找经验 | [历次决定](change/README.md) · [按问题找案例](knowledge/README.md) |
-| 拆分任务或直派 | [拆单技能](.agents/skills/unity-briefs/SKILL.md) · [派单与联调](规范/派单与联调.md) |
+| 拆分任务或直派 | [派单与联调](规范/派单与联调.md) |
 | 判断表现 | [表现需求](knowledge/工作台/表现需求.md) · [封轨追击推演](示例/逆晓列车表现推演.md) · [受托独立评审](.codex/agents/unity-experience-reviewer.toml) |
 | 维护工作台 | [常驻约定](AGENTS.md) · [协作规格](spec/工作台/策划协作.md) · [归档](规范/归档.md) · [查资料](规范/策划工作.md#按需查资料) |
 

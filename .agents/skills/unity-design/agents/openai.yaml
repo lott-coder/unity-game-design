@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 策划设计"
+  short_description: "围绕玩家的一次选择，设计玩法、系统、数值、关卡和视听反馈"
+  default_prompt: "使用 $unity-design 改进战斗的打击感，说明命中、打断和下一次危险各该让玩家看清什么。"

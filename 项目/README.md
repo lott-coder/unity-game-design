@@ -4,6 +4,8 @@
 
 | 项目卡 | 阶段 | 最近交付 | 启动 |
 | --- | --- | --- | --- |
+| [反拍街区](反拍街区/项目卡.md) | 母带进阶 RC5 已交付 | [BB-031 Windows 命中手感 RC5](../change/反拍街区/整案/2026-12-25-Windows命中手感RC5.md) | [启动 RC5](D:/やりたい放題/2D肉鸽/Builds/BackbeatPublicRC5/Backbeat.exe) |
+| [王都送葬](王都送葬/项目卡.md) | 已交付可玩版 | [WZ-004 Windows 完整版](../change/王都送葬/整案/2026-12-15-Windows完整版.md) | [Windows](D:/やりたい放題/类魂游戏/Builds/Complete/王都送葬.exe) |
 | [江湖留痕](江湖留痕/项目卡.md) | 已交付可玩版 | [JL-004 Windows 完整版](../change/江湖留痕/整案/2026-12-15-Windows完整版.md) | [Windows](D:/やりたい放題/HD2DTest/Builds/Windows/Jianghu.exe) |
 | [灰钟挽歌](灰钟挽歌/项目卡.md) | 进行中 | [R03 动作反馈与复用](../change/灰钟挽歌/制作协调/2026-12-13-R03动作反馈与复用.md) | 编辑器短段 |
 | [驮春记](驮春记/项目卡.md) | 已交付可玩版 | [TC-003](../change/驮春记/整案/2026-12-14-Windows试玩版.md) | [Windows](D:/やりたい放題/驮春记/启动驮春记.lnk) |

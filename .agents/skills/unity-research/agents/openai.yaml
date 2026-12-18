@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity 专项研究"
+  short_description: "对照同类作品和实玩反馈，找出体验落差的原因与经验适用的条件"
+  default_prompt: "使用 $unity-research 研究玩家为什么会把追击机会当成安全提示，对照同类作品，指出哪些判断还需要实玩验证。"

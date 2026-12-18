@@ -107,7 +107,8 @@ def scope(root, project, area="spec", iteration=None):
     if not iteration and area == "spec":
         if project == "工作台":
             paths.update((root / "规范").glob("*.md"))
-            paths.update([root / "AGENTS.md", root / ".agents/skills/unity-briefs/SKILL.md"])
+            paths.add(root / "AGENTS.md")
+            paths.update((root / ".agents/skills").glob("unity-*/SKILL.md"))
         elif (base / "项目卡.md").is_file():
             paths.add(base / "项目卡.md")
     if local(root, folder) != folder:
