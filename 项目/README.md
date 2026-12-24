@@ -4,6 +4,10 @@
 
 | 项目卡 | 阶段 | 最近交付 | 启动 |
 | --- | --- | --- | --- |
+| [开放都市](开放都市/项目卡.md) | Windows 精修版已交付 | [OC-009 夕凪站精修版](../change/开放都市/漫游/2026-12-24-夕凪站精修版.md) | [启动游戏](D:/やりたい放題/开放都市/Builds/Windows/开放都市-夕凪站精修版/开放都市.exe) |
+| [暴风警报](暴风警报/项目卡.md) | Windows 试玩版已交付 | [SS-002 Windows 试玩版](../change/暴风警报/对战/2026-12-22-Windows试玩版.md) | [启动游戏](D:/やりたい放題/2D格斗/Builds/StormSignal-Win64/StormSignal.exe) |
+| [鸣轨](鸣轨/项目卡.md) | Windows 单机版已交付 | [MG-006 Windows 单机版](../change/鸣轨/对战/2026-12-22-Windows单机版.md) | [启动鸣轨](D:/やりたい放題/战斗测试2D/Builds/Windows/鸣轨.exe) |
+| [炉前一剑](炉前一剑/项目卡.md) | 角色返修 R2 已交付 | [LQ-002 角色模型与动作返修 R2](../change/炉前一剑/对决/2026-12-22-角色模型与动作返修R2.md) | [Windows R2](D:/やりたい放題/战斗测试/Build/Windows/炉前一剑.exe) |
 | [反拍街区](反拍街区/项目卡.md) | 母带进阶 RC5 已交付 | [BB-031 Windows 命中手感 RC5](../change/反拍街区/整案/2026-12-25-Windows命中手感RC5.md) | [启动 RC5](D:/やりたい放題/2D肉鸽/Builds/BackbeatPublicRC5/Backbeat.exe) |
 | [王都送葬](王都送葬/项目卡.md) | 已交付可玩版 | [WZ-004 Windows 完整版](../change/王都送葬/整案/2026-12-15-Windows完整版.md) | [Windows](D:/やりたい放題/类魂游戏/Builds/Complete/王都送葬.exe) |
 | [江湖留痕](江湖留痕/项目卡.md) | 已交付可玩版 | [JL-004 Windows 完整版](../change/江湖留痕/整案/2026-12-15-Windows完整版.md) | [Windows](D:/やりたい放題/HD2DTest/Builds/Windows/Jianghu.exe) |
