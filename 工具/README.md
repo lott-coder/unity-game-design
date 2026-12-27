@@ -14,10 +14,14 @@ python -B -X utf8 工具/lookup.py read spec/驮春记/春种与实战.md R5
 python -B -X utf8 工具/lookup.py read spec/驮春记/春种与实战.md L50-L51
 ```
 
-不知道位置时用 `find`。默认只查一个项目的卡片及规格。「工作台」查常驻约定、规范、工作台规格和本地 Unity 技能入口（`.agents/skills/unity-*/SKILL.md`）。经验、历史、指定迭代分开选。多个关键词需在同段命中，允许上级标题提供部分词。结果优先给标题匹配，默认至多 5 条。摘录可能截断，仅用于定位。
+不知道位置时用 `find`。默认查一个项目的卡片和现行规格。「工作台」查常驻约定、规范、工作台规格和本地 Unity 技能入口。多个词需在同段命中，允许上级标题提供部分词。优先给出可见文字能覆盖全部关键词的结果，再按标题、正文、链接文字排序。仅在链接地址里找到部分或全部关键词时会标明。默认最多 5 条，摘录仅供定位。
+
+整套设计仍在迭代目录时，可在项目卡「当前状态」行首写 `沿用 [现行设计 · GDD 0.2](迭代/GDD-0.2/README.md)。`，替换为实际版本和目录。默认检索会一并查该目录的 Markdown。仅支持一个本项目目录，不跟随其他链接。`--area knowledge`、`--area change` 和 `--iteration` 仍各查指定范围。
 
 ```powershell
 python -B -X utf8 工具/lookup.py find 驮春记 霜冠鹿 锁定
+python -B -X utf8 工具/lookup.py find 灰钟挽歌 失火井
+python -B -X utf8 工具/lookup.py find 工作台 批量沿用 --area knowledge
 python -B -X utf8 工具/lookup.py find 工作台 回传 --limit 2
 python -B -X utf8 工具/lookup.py find 潮痕放映社 连续 片盘 --area knowledge
 python -B -X utf8 工具/lookup.py find 驮春记 封冻 --area change
@@ -28,7 +32,7 @@ python -B -X utf8 工具/lookup.py find 灰钟挽歌 对象池 --iteration R03-�
 
 ## 导航检查
 
-`python -B -X utf8 工具/check_docs.py` 只读检查当前入口、规范、模板、示例、项目卡、技能、知识和规格。检查本地相对链接、标题与行号、模块内重复 R 编号、规则链接、变更依据、目录漏项及项目卡与索引的交付标记。项目卡「当前状态」首条变更链接与项目索引同一行的交付链接对应。新项目未发布时可同时留空。变更列表含其他较新的决定时仅提示。
+`python -B -X utf8 工具/check_docs.py` 只读检查本地相对链接、标题和行号、模块内 R 编号、规则链接、变更依据、目录漏项及沿用的设计入口。项目卡「当前状态」首条变更与项目索引「最近记录」的链接和编号对应，无记录时可同时留空。可玩版本单列。已有记录却缺现行设计、沿用入口未列入规格总表、变更表另有较新决定时仅提示。
 
 加 `--duplicates` 提示不同规范中相似的长段落。提示交由策划判断，结构错误才返回非零。检查仅解析本工作区常用 Markdown 写法，无法判定语义一致性。历史正文和旧迭代不批量展开，外部链接、工程文件和岗位会话不核验。
 

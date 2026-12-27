@@ -7,9 +7,8 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from urllib.parse import unquote
 
-from lookup import LINES, ROOT, headings, markdown, section
+from lookup import LINK, LINES, ROOT, current_design, headings, markdown, prose, section
 
-LINK = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
 RULE = re.compile(r"^(R[0-9]+)(?=\s|$)")
 ID = re.compile(r"^(?:[A-Z]+-\d+|R\d+)(?=\s|$)")
 VERSION = re.compile(r"适用版本\s*(\d+(?:\.\d+)+)")
@@ -20,16 +19,7 @@ def slug(title):
 
 
 def links(lines):
-    fence = ""
-    for n, line in enumerate(lines, 1):
-        if fence:
-            if line.strip().startswith(fence):
-                fence = ""
-            continue
-        start = re.match(r" {0,3}(\x60{3,}|~{3,})", line)
-        if start:
-            fence = start[1]
-            continue
+    for n, line in prose(lines):
         for label, href in LINK.findall(re.sub(r"\x60[^\x60]*\x60", "", line)):
             path, _, anchor = href.partition("#")
             path = unquote(path)
@@ -123,7 +113,7 @@ def check(root=ROOT, duplicates=False):
         if not any(t.parts[:2] == ("change", spec.parts[1]) for t in targets(spec)):
             errors.append(f"{spec} 缺少同项目变更依据")
 
-    # 版本以项目卡当前段的首条交付链接为准。变更列表可能含未发布提案，只提示。
+    # 对照首条变更记录，不据此推断可玩版本。
     published = {}
     for _, _, target in refs[changes]:
         if len(target.parts) >= 3 and target.parts[0] == "change":
@@ -143,10 +133,18 @@ def check(root=ROOT, duplicates=False):
                     if t.parts and t.parts[0] == "change"][:1]
         latest = milestone((s, t) for n, s, t in refs[card] if a <= n <= b)
         indexed = milestone((s, t) for n, s, t in refs[projects] if n in rows)
+        try:
+            design = current_design(root, root / card, pages[card])
+            if latest and not design and not any(p.parts[1] == project for p in rules):
+                notes.append(f"{card} 已有变更，未找到同项目规格或显式沿用的现行设计，请核对检索范围")
+            if design and (design / "README.md").relative_to(root) not in catalogs["spec"]:
+                notes.append(f"spec/README.md 未收录 {card} 沿用的现行设计入口")
+        except ValueError as exc:
+            errors.append(f"{card} {exc}")
         if indexed != latest or (latest and latest[0][0].parts[1:2] != (project,)):
-            errors.append(f"{projects} 与 {card} 的当前交付链接或版本标记不一致")
+            errors.append(f"{projects} 与 {card} 的当前记录链接或编号不一致")
         if project in published and (not latest or latest[0][0] != published[project]):
-            notes.append(f"{card} 请区分当前交付与最近变更 {published[project]}")
+            notes.append(f"{card} 请区分当前记录与最近变更 {published[project]}")
     desk = Path("spec/工作台/策划协作.md")
     if desk in pages:
         version = VERSION.search("\n".join(pages[desk]))

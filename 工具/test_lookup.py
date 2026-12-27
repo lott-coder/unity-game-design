@@ -64,6 +64,55 @@ class LookupTests(Workspace):
         self.assertFalse(lookup.find(self.root, "春", ["命中", "靠墙"]))
         self.assertFalse((self.root / ".vector-index").exists())
 
+    def test_design_declaration_is_current_local_and_switches_cached_scope(self):
+        card = "项目/春/项目卡.md"
+        mark = "沿用 [现行设计 · GDD 0.2](迭代/GDD-0.2/README.md)。"
+        self.write("项目/春/迭代/GDD-0.2/README.md", "# 现行")
+        self.write("项目/春/迭代/GDD-0.2/分册/关卡.md", "## 失火井\n命中")
+        self.write("项目/春/迭代/首轮/README.md", "# 旧版")
+        self.write(card, f"## 当前状态\n{mark}续接[首轮](迭代/首轮/README.md)。\n"
+                         "~~~\n沿用 [现行设计 · 错误](../越界)。\n~~~\n## 历史\n"
+                         "沿用 [现行设计 · 旧版](迭代/首轮/README.md)。")
+        hits = lookup.find(self.root, "春", ["命中"], index=True)
+        self.assertEqual(len(hits), 2)
+        self.assertTrue(any("GDD-0.2/分册/关卡.md#L1-L2" in h for h in hits))
+        self.assertFalse(lookup.find(self.root, "春", ["失火井"], area="knowledge"))
+        self.assertFalse(lookup.find(self.root, "春", ["失火井"], iteration="首轮"))
+        self.write(card, "## 当前状态\n沿用 [现行设计 · 旧版](迭代/首轮/README.md)。")
+        self.assertFalse(lookup.find(self.root, "春", ["失火井"], index=True))
+        cache, = (self.root / ".vector-index").rglob("*.json")
+        self.assertNotIn("GDD-0.2", cache.read_text(encoding="utf-8"))
+
+    def test_design_rejects_invalid_or_multiple_declarations(self):
+        mark = "沿用 [现行设计 · 甲](迭代/首轮/README.md)。"
+        self.write("项目/春/迭代/首轮/README.md", "甲")
+        self.write("项目/秋/迭代/首轮/README.md", "乙")
+        for line in (mark.replace("首轮", "../../秋/迭代/首轮"), mark.replace("首轮", "缺失"),
+                     mark.replace("README.md", "提案.md"), mark + "\n" + mark, mark + mark):
+            with self.subTest(line=line), self.assertRaisesRegex(ValueError, "现行设计"):
+                self.write("项目/春/项目卡.md", "## 当前状态\n" + line)
+                lookup.find(self.root, "春", ["命中"])
+
+    def test_relevance_and_excerpt_prefer_visible_text_to_link_addresses(self):
+        self.write("spec/春/链接.md", "## [一](书.md#减速)\n## 二\n[减速](书.md)\n"
+                   "## 三\n[例](书.md#减速)\n[来源](旧版.md)后实际减速\n## 减速时机\n看动作")
+        hits = lookup.find(self.root, "春", ["减速"])
+        self.assertEqual([h.split("  ")[1].split()[0] for h in hits], ["L7", "L6", "L3", "L1"])
+        self.assertIn("来源后实际减速", hits[1])
+        self.assertNotIn("旧版.md", hits[1])
+        self.assertIn("仅链接地址命中", hits[-1])
+        self.assertIn("书.md#减速", hits[-1])
+        self.assertEqual(hits, lookup.find(self.root, "春", ["减速"], index=True))
+
+    def test_multiword_visible_match_beats_title_with_address_only_term(self):
+        self.write("spec/春/提示.md", "## 锁定\n[旧例](示例.md#瞄准)\n"
+                   "## 操作\n锁定后可瞄准\n## 瞄准\n### 中断\n退出锁定")
+        hits = lookup.find(self.root, "春", ["锁定", "瞄准"])
+        self.assertEqual(len(hits), 3)
+        self.assertIn("锁定后可瞄准", hits[0])
+        self.assertIn("退出锁定", hits[1])
+        self.assertIn("部分词仅在链接地址中", hits[2])
+
     def test_workbench_finds_only_local_unity_skill_entries(self):
         self.write("AGENTS.md", "常驻约定")
         self.write(".agents/skills/unrelated/SKILL.md", "技能范围")
@@ -148,6 +197,21 @@ class NavigationTests(Workspace):
         before = {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
         self.assertEqual(check_docs.check(self.root)[:2], ([], []))
         self.assertEqual(before, {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()})
+
+    def test_missing_design_is_advisory_but_bad_declaration_is_an_error(self):
+        (self.root / "spec/春/战斗.md").unlink()
+        self.write("规范/规则.md", "# 标题")
+        self.write("spec/README.md", "# 现行规格")
+        errors, notes, _ = check_docs.check(self.root)
+        self.assertFalse(errors)
+        self.assertTrue(any("检索范围" in n for n in notes))
+        self.write("项目/春/项目卡.md", "## 当前状态\n[R1](../../change/春/交付.md)\n"
+                   "沿用 [现行设计 · 第一版](迭代/首轮/README.md)。")
+        self.assertTrue(any("现行设计入口" in e for e in check_docs.check(self.root)[0]))
+        self.write("项目/春/迭代/首轮/README.md", "初始设计")
+        self.assertTrue(any("未收录" in n for n in check_docs.check(self.root)[1]))
+        self.write("spec/README.md", "[春](../项目/春/迭代/首轮/README.md)")
+        self.assertEqual(check_docs.check(self.root)[:2], ([], []))
 
     def test_stale_entry_bad_anchor_rule_id_and_missing_reference(self):
         self.write("项目/README.md", "[春](春/项目卡.md) [R0](../change/春/交付.md)")
