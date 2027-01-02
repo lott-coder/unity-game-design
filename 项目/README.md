@@ -4,6 +4,8 @@
 
 | 项目卡 | 阶段 | 最近记录 | 可玩版本与启动入口 |
 | --- | --- | --- | --- |
+| [群星](群星/项目卡.md) | 现有区域精修已发布 1.7.0 | [QX-046 牧场夹击与近身步幅](../change/群星/整案/2027-01-02-牧场夹击与近身步幅.md) | [运行 1.7.0](D:/Learning/Unity/群星/Builds/群星-1.7.0/群星.exe) · [主工程 Start](D:/Learning/Unity/群星/Assets/Game/Start.unity) |
+| [断垣](断垣/项目卡.md) | Windows x64 双钩版已交付 | [DY-007 Windows 双钩与实体弹道版](../change/断垣/对战/2026-12-28-Windows双钩版.md) | [启动双钩版](D:/Learning/Unity/FPS/Builds/断垣-双钩版/断垣.exe) |
 | [满堂红](满堂红/项目卡.md) | Windows 本批总装版已交付 | [MTH-008 Windows 本批总装](../change/满堂红/整案/2026-12-27-Windows本批总装.md) | [启动《满堂红》](D:/Learning/Unity/武侠肉格/Builds/满堂红-本地总装版-Win64-20261227-2126/满堂红·本地总装版.exe) |
 | [开放世界](开放世界/项目卡.md) | 首版体验未达标，已复盘 | [OW-008 首版实玩复盘](../change/开放世界/整案/2026-12-27-Windows首版实玩复盘.md) | [OW-007 原试玩版](D:/Learning/Unity/开放世界/Builds/Win64/OW/OW.exe) |
 | [开放都市](开放都市/项目卡.md) | Windows 精修版已交付 | [OC-009 夕凪站精修版](../change/开放都市/漫游/2026-12-24-夕凪站精修版.md) | [启动游戏](D:/やりたい放題/开放都市/Builds/Windows/开放都市-夕凪站精修版/开放都市.exe) |

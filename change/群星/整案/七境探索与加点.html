@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>群星 · 七境探索与加点</title>
+<style>
+:root{color-scheme:dark;--bg:#10191c;--panel:#1a272a;--fg:#f5ebd8;--dim:#b7c7c6;--accent:#f0ce88;--aqua:#95d5d2;--rule:#39484a;--muted:#243337;--danger:#ffb19b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{max-width:1480px;margin:auto;padding:18px clamp(12px,3vw,45px) 24px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:"STZhongsong","SimSun",serif;letter-spacing:.04em;font-weight:600;line-height:1.44}h1{font-size:clamp(24px,3vw,36px)}h2{font-size:24px}h3{font-size:19px}
+button,input,select{font:inherit;line-height:1.4;background:var(--panel);color:inherit;border:1px solid var(--rule);border-radius:5px;min-height:37px;padding:7px 12px;min-width:0;max-width:100%}
+button{cursor:pointer}button:hover,select:hover{border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{color:#162024;font-weight:600;background:var(--accent);border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+a{color:var(--aqua);text-underline-offset:4px}.row,nav,header,footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header,footer,.spread{justify-content:space-between}
+header{margin-bottom:12px}nav{padding-bottom:15px;border-bottom:1px solid var(--rule);margin-bottom:15px}nav button{min-width:112px}
+footer{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}.dim,.minor,footer,small{color:var(--dim);font-size:13px}
+.eyebrow,dt{color:var(--accent);font-size:13px;letter-spacing:.07em}.eyebrow{margin:0 0 4px}strong,.accent{color:var(--accent);font-weight:600}
+[hidden]{display:none!important}.mapset,.buildset{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(345px,1fr);gap:16px;align-items:start}
+.mapcol{min-width:0}.frame{padding:18px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;min-width:0}
+#board{position:relative;overflow:hidden;touch-action:none;isolation:isolate;height:clamp(550px,72vh,900px);border:1px solid #566465;border-radius:8px;cursor:grab;background:#182629}
+#board:active{cursor:grabbing}#ground{pointer-events:none;position:absolute;top:0;left:0;user-select:none;transform-origin:0 0;opacity:.91}
+#pins{position:absolute;inset:0;pointer-events:none}.pin{position:absolute;transform:translate(-50%,-50%);padding:0;border:none;border-radius:50%;width:22px;height:22px;min-height:0;background:transparent;display:grid;place-items:center;pointer-events:auto}
+.pin::before{content:"";display:block;width:10px;height:10px;background:var(--pin);border:2px solid #171d21;box-shadow:0 0 0 1px #fff7;border-radius:50%}
+.pin.proposal::before{border-radius:1px;transform:rotate(45deg);width:8px;height:8px}.pin.major::before{width:17px;height:17px;box-shadow:0 0 0 2px #fcdb9a}
+.pin.here::after,.pin:hover::after{content:"";position:absolute;inset:-5px;border:2px solid #fff1c8;border-radius:50%;box-shadow:0 0 0 2px #162528}
+.pin span{position:absolute;top:27px;background:#132025f5;color:#ffedc4;border:1px solid #b49b69;border-radius:4px;white-space:nowrap;font-size:13px;line-height:1.35;padding:3px 6px;pointer-events:none}
+.pin.here,.pin:hover{z-index:9}.pin.here span{background:#f6d793;color:#152326;font-weight:600}
+.maptools{position:absolute;top:10px;left:10px;display:flex;gap:4px;z-index:10}.maptools button{padding:6px 10px;font-size:14px;background:#122125f5}.compass{position:absolute;right:12px;top:10px;background:#122125e6;padding:5px 10px;border-radius:5px}
+#mapErr{position:absolute;bottom:8px;left:10px;background:#102021eb;width:fit-content;color:var(--fg);padding:4px 8px}
+#legend{margin-top:10px;gap:5px 15px;font-size:13px}.bar{margin-bottom:13px}#point{flex:1 1 240px}#kind{flex:0 1 188px}
+#story h2{margin-bottom:6px}dl{margin:0}dt{margin-top:11px}dd{margin:2px 0 0}#prizes{margin:12px 0 0}#prizes button{font-size:14px;color:var(--aqua)}
+#sitesList{margin-top:15px;display:grid;gap:7px;grid-template-columns:repeat(auto-fill,minmax(175px,1fr))}#sitesList button{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:7px;font-size:14px}
+#sitesList button[aria-pressed=true] small{color:#263232}#sitesList small{font-size:11px}
+.buildset{grid-template-columns:minmax(320px,1fr) minmax(300px,1fr)}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:11px 15px;padding-top:14px}
+.stat label{display:block;margin-bottom:3px}.stat div{display:flex;gap:3px}.stat input{text-align:center;flex:1;font-variant-numeric:tabular-nums;width:60px;padding:5px 1px}.stat button{padding:5px 10px}
+.stat input::-webkit-inner-spin-button{-webkit-appearance:none}
+hr{border:none;border-top:1px solid var(--rule);margin:16px 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.kpis div{display:grid;gap:1px;background:#122125;border-radius:5px;padding:9px 12px}.kpis b{font-size:21px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--aqua)}
+.up{display:flex;align-items:center;gap:12px}input[type=range]{padding:0;accent-color:var(--accent);flex:1}output{font-variant-numeric:tabular-nums}
+#choice{margin-top:14px}#choice button{font-size:14px}
+table{width:100%;border-collapse:collapse;margin:13px 0}td,th{text-align:right;font-variant-numeric:tabular-nums;padding:6px 4px;border-bottom:1px solid var(--rule)}th{color:var(--dim);font-size:13px;font-weight:500}td:first-child,th:first-child{text-align:left}
+#lootList{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px;margin-top:14px}
+#lootList article{display:flex;flex-direction:column;gap:8px;padding:13px 15px}
+#lootList article button{margin-top:auto;align-self:flex-start;color:var(--aqua);font-size:14px}
+#query{flex:1 1 210px}.ok{color:var(--aqua)}.short{color:var(--danger)}
+input[type=checkbox]{min-height:0;accent-color:var(--accent);width:17px;height:17px;vertical-align:middle}
+@media(max-width:850px){.mapset,.buildset{grid-template-columns:1fr}#board{height:clamp(430px,94vw,670px)}.frame{padding:14px}nav button{flex:1;min-width:85px;padding:7px 4px}#sitesList{grid-template-columns:1fr 1fr}#sitesList button{padding:7px;font-size:13px}#kind{flex:1 1 160px}#point{flex:1 1 160px}#stats{gap:9px}.stat button{padding:5px 8px}.kpis div{padding:7px}.pin span{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><p class="eyebrow">群星　/　QX-040　路线与敌人</p><h1>七境探索与加点</h1></div><p class="dim">七座大箱庭　·　七十二处野外　·　八项属性<br>井院与两名掠兵已接入 · 其余新地点为提案</p></header>
+<nav aria-label="规划视图"><button id="to0" type="button">探索地图</button><button id="to1" type="button">武器与魔法</button><button id="to2" type="button">加点试算</button></nav>
+<section id="view0">
+<div class="row bar"><select aria-label="地点类别" id="kind"></select><select aria-label="地点选择" id="point"></select><button id="prev" aria-label="前一处">上一处</button><button id="next" aria-label="后一处">下一处</button><button id="firstYard" type="button">净衣井院</button></div>
+<div class="mapset">
+<div class="mapcol">
+<div id="board" aria-label="七境图上的探索选址">
+<img alt="七境无字底图" draggable="false" id="ground"><div id="pins"></div>
+<div class="maptools"><button id="less" aria-label="缩小">−</button><button id="more" aria-label="放大">＋</button><button id="home">全图</button><button id="closeup">看近处</button></div><div class="compass">↑ 北</div>
+<div id="mapErr" hidden>未找到本机底图，保留坐标与地点索引</div>
+</div>
+<div id="legend" class="row"></div>
+<p class="minor">圆点按图面或实际落点标示，菱形为待定路段。可拖动、滚轮放大。另有 6 个原点并入大箱庭，单独查看。所有标识均为策划注释。</p>
+</div>
+<aside class="frame"><div id="story" aria-live="polite"></div><div class="row" id="prizes"></div></aside>
+</div>
+<div id="sitesList" aria-label="地点索引"></div>
+</section>
+<section hidden id="view1">
+<div class="row bar"><select id="what" aria-label="奖励类别"><option value="">全部 72 项</option><option>武装</option><option>星术</option><option>祷术</option><option>蚀术</option><option>战技</option></select>
+<input id="query" type="search" placeholder="按名称、来源、用途查找" aria-label="查找装备和法术"><label><input id="only" type="checkbox"> 仅看属性达标</label><button id="rebuild">调整属性</button></div>
+<div id="lootReport" aria-live="polite"></div><p class="dim">按当前加点预览。达标只表示属性允许，仍需取得物品。施法还需相应媒介、记忆格与专注，战技需适配武器。</p>
+<div id="lootList"></div>
+</section>
+<section id="view2" hidden>
+<div id="presets" class="row bar"></div>
+<div class="buildset">
+<div class="frame">
+<div class="row spread"><h2 id="level">等级</h2><span class="dim">每点一级　·　各项 10–99</span></div>
+<div id="stats"></div>
+<hr>
+<label class="up">强化段<input type="range" id="weapon" min="0" max="10" value="4"><output id="rank"></output></label>
+<label><input id="two" type="checkbox" checked>以双手近战判断力气门槛</label>
+<div id="cost"></div><div id="eligible"></div><div class="row" id="choice"><button id="seeLoot">查看达标清单</button><button id="seeDorn">查看守桥位置</button></div>
+<p class="minor" style="margin-top:12px">这里可以自由改点，不扣存档资源。两个伤害样例各自假设已装备同强化段的武器或学徒杖，不要求同时携带。</p>
+</div>
+<div class="frame">
+<div class="row spread"><h2>铎恩　/　回访战</h2><span class="eyebrow">建议 30–40 级</span></div>
+<table><thead><tr><th>首领</th><th>生命</th><th>韧性</th><th>重劈</th></tr></thead><tbody><tr><td>体验版</td><td>4,200</td><td>100</td><td>405</td></tr><tr><td>中期提案</td><td>8,400</td><td>135</td><td>660</td></tr></tbody></table>
+<div id="combat" aria-live="polite"></div>
+<hr><p class="minor">基准防护，忽略格挡、增益与韧性恢复。对比同一角色手上的原大剑与星针，其他武器不套用大剑公式。比较用数字不等于实战结果。</p>
+</div></div></section>
+<footer><span>地点为规划参考，实际开放范围见项目卡</span><div class="row"><a href="2026-12-30-七境关卡路线与探索奖励.md">路线与奖励</a><a href="2026-12-30-井院守敌与七境遭遇.md">守敌与绕行</a><a href="2026-12-30-净衣井院与红蓝瓶.md">井院与配瓶</a><a href="2026-12-30-井院掠兵与野外交锋.md">井院掠兵</a><a href="七境探索明细.md">探索明细</a><a href="七境行旅图.html">行旅图</a></div></footer>
+</main>
+<script>
+(()=>{'use strict';
+
+const places=[{"id":"P1","n":"灰瓦村","x":-22,"z":24,"t":"聚落","lv":"1–4","hook":"东口可见井架，西侧沿屋后绕入磨剑铺。井院另见 Y10","get":"磨剑铺兵器箱内是灰瓦短剑。井院的药箱另按 Y10 记一次","foes":"磨剑铺短廊两名掠兵，一人看街，一人翻找兵器。屋角能挡住后者的视线。与井院两人分区，不隔街增援"},{"id":"P2","n":"残钟院","x":-38,"z":48,"t":"野外","lv":"1–5","hook":"沿塌坡登钟架，眺望铎恩出招，短梯接重试点","get":"壁龛箱给守誓印和「微烛」。已习得的术式不重复发","foes":"一名散兵沿残墙巡到钟架下，背朝西坡时可从塌坡上去。上层观战处和重试点留空"},{"id":"P3","n":"陨铁炉","x":34,"z":31,"t":"聚落","lv":"1–6","hook":"外院取锻箱，渣坡绕到内炉背后，回外院学强化","get":"锻箱有粗锻石，内院的重甲兵掉筑炉锤，可在炉边学强化","foes":"一名披甲掠兵从内炉走到渣堆，抡锤后背侧露空。外院铁匠、初次强化处不进追击范围"},{"id":"P4","n":"台地下城","x":-1,"z":-49,"t":"小箱庭","lv":"1–6","hook":"穿正厅上梯，或走光井外廊入书架上层。内闩门直通厅后","get":"讲席后的长箱放学徒杖和「星针」，旁边有能退回的短廊可试射","foes":"正厅两名盾兵前后错开，书架上方一名投石手俯瞰楼梯。走外廊先近身打掉投石手，回程门口不驻兵"},{"id":"P5","n":"残誓墓园","x":-84,"z":28,"t":"小箱庭","lv":"3–8","hook":"从正阶或坡脚墓道入地窖，抬闩回碑林","get":"守卫背后棺台旁的箱子装着骨铃与「蚀蛾」","foes":"碑林一名巡视者绕墓，正阶一名长柄守卫背对下层。从坡脚进墓道可先取箱，不必惊动碑林"},{"id":"P6","n":"渠首水坊","x":110,"z":39,"t":"野外","lv":"4–10","hook":"下码头望见上站。沿断轨旁低路到赤砂，回程从上站开便门","get":"枪兵掉守渠长枪。经 P16 到上站后开便门回此处","foes":"仓内一名枪兵盯正门，向内巡时露出仓侧。上站近路和乘索处不补兵"},{"id":"P7","n":"七桅埠","x":-942,"z":-41,"t":"聚落","lv":"8–15","hook":"内走栈桥接仓街，外沿防波堤上西墙。桅下有可进的船舱","get":"船舱小箱藏「引火线」，码头可通圣城外环","foes":"舱口一名盐枭在两舷之间搬货。靠外舷上船能避开正面，渡船停靠处不受追击"},{"id":"P8","n":"荒潮堡","x":-1214,"z":-292,"t":"境内","lv":"12–24","hook":"城外石阶登圣城西墙，下行接盐库","get":"并入圣城，盐库双守卫掉潮银刺剑","foes":"沿用圣城西墙射手与近卫。堡下可躲箭，堡顶可绕到射手背面，不另叠一组"},{"id":"P9","n":"岩隙修院","x":-1482,"z":-451,"t":"小箱庭","lv":"16–26","hook":"殿前桥直进，崖下石廊绕上钟楼，乘升梯回入口","get":"钟楼护卫掉「盐衣」，可绕过护卫继续沿盐路走","foes":"桥端一名长枪守卫，钟楼一名护卫。石廊先到钟楼，击败护卫取术后可乘升梯离开"},{"id":"P10","n":"长堤驿","x":-1836,"z":-476,"t":"聚落","lv":"20–32","hook":"桥面直走或从桥墩下到堤边，可单独留下护送盐车","get":"领头人掉战技「撑篙」，护住首趟盐车后开通双河市驿车","foes":"堤下两名伏兵中，弩手看桥面，短兵守下堤坡。桥墩能遮弩线，盐车等候处安全"},{"id":"P11","n":"碧芦渡","x":-615,"z":-193,"t":"聚落","lv":"6–12","hook":"过栈桥去泊船，或沿芦苇岸到船尾","get":"船尾长箱给芦弓，船工可补箭并送回风车田","foes":"一名巡兵沿泊船外侧走，一名弓手看栈桥。芦苇岸避开弓手，可等近卫走远再取弓"},{"id":"P12","n":"旧风车田","x":-321,"z":-148,"t":"野外","lv":"4–9","hook":"磨坊台阶下有仓门，草垛后通背坡","get":"旧仓箱内是「照迹」，能看清足迹，普通路不用施法","foes":"田埂上一名巡兵往返磨坊和草垛，能从坡下看见人影。仓内无伏兵，背坡可直接拿箱"},{"id":"P13","n":"双河市","x":83,"z":-230,"t":"聚落","lv":"6–14","hook":"过石桥进市，沿河下街通桥心侧阶","get":"桥头货箱有双河水刀，驿车在市口停靠","foes":"石桥两名劫道者分守桥头与桥心。河阶先接触桥心一人，撤到下层市集后脱离追击"},{"id":"P14","n":"沉钟巷","x":-89,"z":-668,"t":"境内","lv":"8–16","hook":"倒斜屋脊接第一岩台，能俯看塔外阶","get":"并入巨坑，巷口箱有引铃","foes":"沿用坑口屋脊的拾荒者。入口有视野可看其背向，沿巷取引铃时不惊动滩地首领"},{"id":"P15","n":"暮岭书塔","x":-1091,"z":-790,"t":"小箱庭","lv":"19–30","hook":"内梯中断，沿外阶登顶，经倾倒的藏书廊下到第二书库，放梯回门厅","get":"楼顶守卷人掉漏星杖，书库长箱藏「散星扇」","foes":"塔内一名守卷人居高投射，楼顶另有持杖守卷人。外墙楼梯避开内层射线，楼顶敌人掉杖"},{"id":"P16","n":"赤砂凹地","x":562,"z":-258,"t":"野外","lv":"12–22","hook":"车阵与壕沟汇到高架，经高架回水坊上站，从内推门乘货索","get":"上站箱有星灰，货索可直接乘往浅湖船坞，可不打铎恩","foes":"两队守兵分守车头与上坡，各一矛一刀。车厢断开视野，走壕沟可跳过前队，不能隔坡一起拥上"},{"id":"P17","n":"灰烬军镇","x":972,"z":-190,"t":"小箱庭","lv":"16–25","hook":"正门穿操场，或绕粮仓登墙。内堡背门通外街","get":"营官掉盗火钩镰，调度席旁的箱里有战技「牵锋」，另取精锻石一枚","foes":"操场两名盾枪兵挡正路，墙上一名火箭手。粮仓后墙直通射手侧面，营官在内堡独立接战"},{"id":"P18","n":"断泉石庭","x":1377,"z":-105,"t":"小箱庭","lv":"20–31","hook":"无遮蔽的池底与外侧石廊汇入旧殿，殿后接驿道","get":"偏殿石箱内是「裂光」","foes":"高台一名弓手，外廊一名双刀兵。贴柱过廊只面对近战，池底可借倒柱拉近射距"},{"id":"P19","n":"石桥驿","x":1395,"z":-714,"t":"聚落","lv":"18–27","hook":"走上桥面或穿桥底维修道，驿卒在远端","get":"弓手头领掉首件轻甲改装料，桥头恢复驿运","foes":"两名弓兵分据上桥两端。桥底能先到远端的弓手脚下，另一人射不到桥底"},{"id":"P20","n":"雁行岗","x":512,"z":-792,"t":"野外首领","lv":"24–34","hook":"雁行枪骑在宽岗回旋。沿矮墙缩短冲刺距离，在回转处截击，或从岗下走","get":"枪骑掉战技「雁返」，岗上近道更安全","foes":"雁行枪骑单独巡岗。岗下不设追兵，骑枪越过矮墙前可见冲锋起势"},{"id":"P21","n":"岸外矿门","x":-227,"z":-1004,"t":"小箱庭","lv":"25–37","hook":"从井台看见对岸箱，经泵间和支道乘另一口井的升笼返回","get":"井台长箱给井绳软鞭，泵间侧洞通巨坑暗河","foes":"泵间重甲监工守宽台，矿道一名轻装矿工沿轨道巡走。支道只会引到矿工"},{"id":"P22","n":"闸湾渡镇","x":118,"z":346,"t":"聚落","lv":"22–38","hook":"两条过谷路在粮港会合，可经码头短梯上船","get":"船医与圣城渡医共给第四口药，已有者改领补给，箱中另有锻材","foes":"粮船舷侧两名劫船者，一人在梯口望风，一人正搬箱下舱。码头短梯从后切入，船医留在岸上"},{"id":"P23","n":"西田风磨","x":-532,"z":612,"t":"聚落","lv":"30–42","hook":"田埂直通修院山道，磨坊背坡小院是支路","get":"谷袋旁箱有干粮和星灰，磨坊提供后续补给","foes":"两名争粮者起初各顾一侧，磨房墙角可引走离院门近的一人。田埂保留通行"},{"id":"P24","n":"折脊修院","x":-960,"z":1120,"t":"境内","lv":"42–57","hook":"门廊经药圃登经楼，沿坡回落钟泉","get":"并入修院，启用药篮升降架","foes":"沿用修院追兵，分守药圃入口和背坡弯道。门廊外能判断哪名敌人离药师更近"},{"id":"P25","n":"赤铜采场","x":514,"z":944,"t":"境内","lv":"35–49","hook":"运矿口入城，或从上侧驮道到调度室","get":"并入炉城，可去工坊挑战监工，学习重锻","foes":"沿用运矿口重甲兵与驮道弩手。目光沿两条不同进路，不把进城口封成双重夹击"},{"id":"P26","n":"外郭分水庭","x":-194,"z":1660,"t":"野外","lv":"54–72","hook":"客栈外可选正门长阶、西背街或东侧水槽","get":"枪卫掉战技「截流」，庭内可休整，破城后商户回归","foes":"庭边一名枪卫在长阶下活动，不上客栈台阶。转西街或东槽能错开他"},{"id":"P27","n":"东泉首闸","x":482,"z":1770,"t":"野外","lv":"48–64","hook":"沿闸顶直走，或循外壁旧阶进入闸室下层","get":"闸室箱给「涌壁」，下层接东宫台水路","foes":"长弓手看闸顶，一名短刀兵看检修阶。贴水槽外墙可避弓手，再从下层上台"},{"id":"P28","n":"浅湖船坞","x":294,"z":329,"t":"聚落","lv":"18–30","hook":"从货索站经税院正梯下行，或沿木棚后坡往码头，院内开近门","get":"码头箱给星灰，船工处能补购起步施法套件","foes":"税院正梯一名持盾兵，院内一名巡兵走到木棚前折返。货索落点与码头商人身边留空"},{"id":"P29","n":"陶窑埠","x":681,"z":557,"t":"聚落","lv":"27–40","hook":"外街可交易，宿舍外坡进后库","get":"后库箱藏战技「燎刃」，窑工出售低阶锻石和蓝瓶补给","foes":"高架一名弓手只压住直街，绕宿舍可从身后接近。交易街不刷敌"},{"id":"P30","n":"盐阶","x":-1477,"z":491,"t":"小箱庭","lv":"33–47","hook":"沿晒台上盐阶，或穿盐窟侧出，接风磨背道","get":"守盾者掉盐壳大盾，盐窟旁的箱内有锻材","foes":"晒台一名盾卫把守窄口。盐窟两名短兵隔拐角分开，穿窟可抢占盾卫侧后"},{"id":"P31","n":"落钟泉","x":-715,"z":1032,"t":"野外","lv":"37–53","hook":"溪边石阶绕泉口，悬廊通王道","get":"弓手掉「止鸣」，悬廊侧梯可落到泉口","foes":"一名弓手从泉口射向悬廊，低处岸壁挡住视线。沿溪而上就能近身"},{"id":"P32","n":"白石藏院","x":-1452,"z":1992,"t":"小箱庭","lv":"49–65","hook":"天井望见卷库。正厅穿抄经室，外侧上露廊。卷库开门回前院","get":"守卷精英掉白石圣印，卷库内箱子藏「护灯阵」","foes":"正厅两名执卷守卫屏护一名投射手，卷库前的守卷精英另算。侧廊先到投射手身边"},{"id":"P33","n":"山门废市","x":-1861,"z":1226,"t":"野外首领","lv":"39–54","hook":"灰市司秤横扫市集，货摊切断连击，长阶旁的拱廊允许绕过战场","get":"司秤掉战技「沉肩」，商队重开","foes":"灰市司秤独守宽街。两列摊架给玩家切断追击的机会，拱廊留作退出方向"},{"id":"P34","n":"坠火坑","x":670,"z":1099,"t":"境内","lv":"35–49","hook":"沿塌轨下的检修阶进旧井，侧接主炉膛","get":"并入炉城，井侧箱藏炉心巨锤","foes":"使用炉城旧井巡兵。沿检修阶先能看见巡兵背影，取锤不再追加伏兵"},{"id":"P35","n":"旧驮站","x":1063,"z":1311,"t":"聚落","lv":"40–54","hook":"驮队停在横坡，岩棚后可绕上高地或直去关口","get":"投枪手掉中阶锻材，驮队脱险后恢复东侧驿车与兑换","foes":"两名拦路者分占横坡与高处投枪位，岩棚挡住投枪线。护送抵站后停止追击"},{"id":"P36","n":"灰滩埠","x":1336,"z":610,"t":"野外首领","lv":"34–48","hook":"驳岸兽守在卸货甲板。可以贴缆柱躲冲撞，或退上宽驳岸缠斗，沿堤不入战圈","get":"驳岸兽掉「淤潮」，灰滩药船恢复靠岸","foes":"驳岸兽单独活动，甲板和驳岸是两种对战地形。沿堤的绕路不再摆截路兵"},{"id":"P37","n":"断水廊","x":203,"z":1730,"t":"小箱庭","lv":"48–62","hook":"渠顶与检修阶下的支墩路汇合于断口，放梯回水槽","get":"断口守将掉战技「切浪」，支沟出口通分水庭侧门","foes":"渠顶两名矛兵错开巡走，断口守将只守末端。沿支墩走可把前两人全部绕过"},{"id":"P38","n":"雪下水庭","x":-473,"z":2484,"t":"野外","lv":"68–85","hook":"冰面通旧泉，贴柱进暖廊可先拿箱","get":"暖廊箱中是「环冕星」，破城后仍可回来","foes":"冰面两名枪兵守住两岸，冰上会被夹击。暖廊先到箱子侧面，回程只面对近岸一人"},{"id":"P39","n":"逆流墟","x":817,"z":2221,"t":"野外首领","lv":"54–68","hook":"逆河巫首占据浅池，退上两侧台阶能躲开贴水牵引，沿上层廊道可离场","get":"巫首掉「蚀流」，岸上是雪线侧路","foes":"逆河巫首只管浅池，牵引前能看见举杖。脱离到上层廊道，不追加小怪"},{"id":"P40","n":"北关","x":-1193,"z":2461,"t":"野外首领","lv":"61–76","hook":"北关戍主带冲车守住长坡。借第二道栅旁的石墩错开冲车和长戟，也可沿关外山路离开","get":"戍主掉逆风长戟，回关捷径开放","foes":"北关戍主与冲车构成同一场遭遇。第二道栅的石墩可隔开威胁，退到山路不再追"},{"id":"P41","n":"河心庙","x":1202,"z":1965,"t":"小箱庭","lv":"49–64","hook":"连廊直入，堤顶登穹顶，沿内阶下殿，抬闩回正门","get":"内殿守庙人掉饥潮铃，供桌后小箱给「潮咒」","foes":"两名持盾兵前后守连廊，守庙人巡内殿。穹顶内阶可从侧面单独接近守庙人"},{"id":"P42","n":"冷炉","x":-1244,"z":885,"t":"小箱庭","lv":"38–52","hook":"高桥横跨两座废炉，灰道可直上工头台，升笼回门口","get":"工头掉战技「落砧」，岗后补给箱存有可复购中阶锻材的凭据","foes":"高桥有重锤兵，台上是工头。绕炉后灰道只打工头也可拿到战技"},{"id":"P43","n":"雾林石环","x":1463,"z":1600,"t":"野外首领","lv":"48–62","hook":"雾林巡猎者从树间侧袭。可以靠石柱收窄来向，或先抢高坡迫其迎面进攻","get":"巡猎者掉「缚影」，石环后有返程岔道","foes":"雾林巡猎者单独猎行。树间侧袭前先露出轮廓，高坡可迫其从正面接近"},{"id":"P44","n":"西涧堡","x":-1108,"z":1585,"t":"野外","lv":"47–62","hook":"门洞直入，修院背坡上寨墙，后堡接西门","get":"堡尉掉战技「列隙」，穿后堡通王城西门，不必击败堡尉","foes":"戟兵守门、弩手看墙下。背坡能先解决弩手，堡尉不与墙头同时接敌"},{"id":"P45","n":"西门瓮城","x":-883,"z":1875,"t":"境内","lv":"68–90","hook":"背坡绕过正门长阶，经瓮城到工坊上层","get":"并入王城，可从门楼内侧开近路","foes":"沿用王城瓮城两名伏兵。第一人入眼时，拱廊侧面会露出另一人的盾缘"},{"id":"P46","n":"东陵","x":-37,"z":2086,"t":"野外","lv":"60–76","hook":"穿弩线下的墓道上东台，石门从内开","get":"墓道箱给「守烛」，东侧石门可从内打开","foes":"墓道一名盾兵拦窄口，出口侧接东台射手。与王城共用该处弩线，营救后同步减员"},{"id":"Y1","n":"水车下的藏渠","t":"小箱庭","x":-171,"z":-62,"between":"灰瓦村—旧风车田","lv":"4–8","hook":"隔木栏望见锻箱，从桥洞下行至水边，沿磨盘背阶折回","get":"锻箱给粗锻石，出口就在上层木栏另一面","foes":"磨坊斧手巡视下层宽台，能从上方木栏看清。他不会一直站在仅容一人通过的窄沿"},{"id":"Y2","n":"盐枭栈窟","t":"小箱庭","x":-1389,"z":-258,"between":"七桅埠—长堤驿","lv":"15–23","hook":"高栈道与下层走私巷通同一库房，从里开门接桥","get":"上层库房箱内是战技「翻刃」","foes":"对岸一名弩手，栈道一名短刀手。穿下层可直接到弩手台下，先后顺序由玩家决定"},{"id":"Y3","n":"落架地窑","t":"小箱庭","x":675,"z":-239,"between":"赤砂凹地—灰烬军镇","lv":"15–25","hook":"运料坡直达窑底，沿窑壁可先到烧制层","get":"窑底侧室小箱内是「灰舌」，高台能俯看货索站。窑底箱另有精锻石一枚","foes":"两名持镐矿工在窑口轮流出入，一名巡兵守烧制层。窑壁侧路可与巡兵单独交手"},{"id":"Y4","n":"无日粮仓","t":"小箱庭","x":-207,"z":479,"between":"闸湾渡镇—西田风磨","lv":"26–37","hook":"仓顶与底层通粮秤房，后院垂梯回入口","get":"粮秤房的铁箱增加一格记忆，粮队回到北堤","foes":"屋梁射手看仓顶，货堆两侧各有一名持刀伏兵。隔着粮垛能先看见探头和武器"},{"id":"Y5","n":"云脊葬廊","t":"小箱庭","x":-1083,"z":1512,"between":"落钟泉—白石藏院","lv":"45–56","hook":"隔谷见棺廊箱。穿列柱或从桥下走旧葬道，钟架旁有回程梯","get":"尽头石箱给「风葬」","foes":"一名弓手守列柱尽头，旧葬道有一名执刀兵。两路不会互相通报，借柱可逐段逼近"},{"id":"Y6","n":"霜线火室","t":"小箱庭","x":172,"z":2353,"between":"逆流墟—雪下水庭","lv":"60–73","hook":"走挡风雪沟或沿炉台外缘上行，火室通背风坡","get":"炉台守卫掉战技「破霜」，炉边箱里有耐寒护符","foes":"两名近卫在火室两侧取暖，雪沟先见转角外的一人。上炉台能避开窄道围堵"},{"id":"Y7","n":"断轮牧长","t":"野外首领","x":-468,"z":-170,"between":"旧风车田—碧芦渡","lv":"7–13","hook":"断轮牧长守在田埂窄口。空地上人兽能同时冲来，退到树和车架间可分开应付，沿田边也能绕走","get":"牧长掉护符「稳足」，驮队回村","foes":"牧长和驮兽是同一组威胁，树与车架能拆开冲撞和挥击。绕行不再碰上第二队"},{"id":"Y8","n":"葬钟巨螯","t":"野外首领","x":-3,"z":-449,"between":"双河市—沉钟巷","lv":"17–28","hook":"葬钟巨螯占住沉钟巷下方滩地。岩台可以避开钻地，退回街角便可离场","get":"击败得「岩响」，短暂抗打断","foes":"巨螯独占下滩，上方沉钟巷的拾荒者不下滩。岩台可观察钻地后第一记扑击"},{"id":"Y9","n":"垂索裁缝","t":"野外首领","x":872,"z":934,"between":"陶窑埠—旧驮站","lv":"40–54","hook":"垂索裁缝在缆道高处荡击。逼进低矮车棚会压低落点，走山路可避开","get":"裁缝掉战技「悬断」，废车道开放","foes":"垂索裁缝沿高缆独自突袭，窄棚能逼其落地，绕远的山道不再承受高处追击"},{"id":"Y10","n":"净衣石","t":"野外","x":-30,"z":28,"lv":"1–5","hook":"灰瓦村·净衣井院。隔门见药箱，下浅渠经缺墙到井后。可分别开箱、从内推门","get":"药箱给净衣结、600 星灰和一枚粗锻石，无需清场。另击败刀手得 40 星灰，矛兵得 60","foes":"短刀掠兵守浅渠，持矛掠兵在井西和药架间往返。可借破墙分开迎战或趁巡逻错开时绕行，侧门开后可略过浅渠"},{"id":"Y11","n":"失火营车","t":"野外","x":72,"z":35,"between":"陨铁炉—渠首水坊","lv":"2–6","hook":"营车斜停在坡上，外坡能到车尾","get":"车尾箱有轻装护符","foes":"持斧兵从车尾走向坡下搬货，绕外坡能在其背对箱子时取物"},{"id":"Y12","n":"双河渡绳","t":"野外","x":41,"z":-139,"between":"台地下城—双河市","lv":"3–7","hook":"低木桥与下游浅滩可往返，放梯后能短渡","get":"桥头木箱有星灰，放下河岸梯可短渡","foes":"对岸一名投射手，近岸桥下有一名水匪。浅滩可两头绕，先打远端会让回程更轻松"},{"id":"Y13","n":"倒扣风箱","t":"野外","x":-119,"z":-189,"between":"旧风车田—双河市","lv":"5–9","hook":"倒下的风箱搭成斜坡，越过后门进储藏间","get":"匠铺小箱有锻石","foes":"两名逃兵轮流在院门外张望。绕过倾倒风箱可从后门取物，争斗声不把磨坊人群引来"},{"id":"Y14","n":"白鹭滩","t":"野外","x":-729,"z":-140,"between":"碧芦渡—七桅埠","lv":"7–14","hook":"岸上看见石台箱，沿露在水面的石堤上台","get":"石台小箱给「涟步」","foes":"一名滩匪在岸上拆取渔具。伸向石台的堤道没有伏兵，等他走向船架就能上堤"},{"id":"Y15","n":"驳船火点","t":"野外","x":-860,"z":-79,"between":"七桅埠—碧芦渡","lv":"9–16","hook":"沿跳板或走岸侧窄道上船，船尾可望盐窟","get":"舱箱有减轻首发箭伤的木符","foes":"两名盐枭分守跳板与货舱。走岸侧通道只接触后者，船尾看盐窟时可安全停留"},{"id":"Y16","n":"归钟冢","t":"野外","x":-1286,"z":-620,"between":"岩隙修院—暮岭书塔","lv":"19–29","hook":"正阶入墓冢，绕墙可进上层","get":"棺侧箱内有「残照」，可原路返回","foes":"重甲守卫面朝正阶。绕墙能取箱，也能先从上层打他的侧背"},{"id":"Y17","n":"折帆高台","t":"野外","x":-1659,"z":-463,"between":"岩隙修院—长堤驿","lv":"21–29","hook":"沿外阶登高台，回廊能望见古城下层岸门","get":"高台箱给望筒","foes":"一名守望兵沿外阶半腰的平台巡视，低墙可遮蔽接近。高台观景端不驻兵"},{"id":"Y18","n":"双口窑车","t":"野外","x":336,"z":-109,"between":"渠首水坊—赤砂凹地","lv":"6–12","hook":"车辙通高路前哨，废滑道通坡脚","get":"车厢箱有锻石，滑道从坡脚接赤砂凹地","foes":"前哨高路有一对刀兵，下方废滑道能错开视线。到凹地前结束追击，不和车阵叠加"},{"id":"Y19","n":"赤砂拦道营","t":"野外","x":857,"z":-209,"between":"赤砂凹地—灰烬军镇","lv":"12–19","hook":"坡顶能望见车后箱，壕沟可绕到车尾","get":"车箱给战技「错锋」，不要求清营","foes":"两队各一名长兵、一名短兵。巡线只在车头交叉，壕沟能避开两队靠近车尾"},{"id":"Y20","n":"石拱避雨处","t":"野外","x":1386,"z":-409,"between":"断泉石庭—石桥驿","lv":"18–27","hook":"驿道从拱下穿过，倒坡通拱背露台","get":"露台箱增加一格记忆，旁边有路进泉庭侧门","foes":"桥下盾卫守驿道。倒坡的高处在其视线之外，拱上避雨处留给玩家喘息"},{"id":"Y21","n":"白炭哨","t":"野外","x":954,"z":-753,"between":"石桥驿—雁行岗","lv":"20–32","hook":"石沟有矮阶直上射手台","get":"小队长掉锻材，下一处岗哨少一名精英","foes":"火箭手守坡顶，岗哨小队长在半坡拦人。走石沟能迫使双方分开，击败小队长会削弱下一岗"},{"id":"Y22","n":"低潮望塔","t":"野外","x":143,"z":-898,"between":"雁行岗—岸外矿门","lv":"24–35","hook":"外露台阶下至塔底，岩架通矿门","get":"塔底箱内有解毒补给，岩架通向矿门","foes":"一名持镐矿工沿塔脚开采，转身前会扛镐。外阶能观察，外绕岩架可避开"},{"id":"Y23","n":"碎木回湾","t":"野外","x":488,"z":443,"between":"浅湖船坞—陶窑埠","lv":"24–35","hook":"倾斜船体连起码头与货栈，右侧入舱","get":"船舱箱内有战技材料，货栈后门通坡上","foes":"两名劫船者分别从舱内与舷侧上坡。货舱门框使两人难以并排挥刀"},{"id":"Y24","n":"活水磨坊","t":"野外","x":-1004,"z":552,"between":"西田风磨—盐阶","lv":"32–44","hook":"外廊过河，两岸都有路到磨房后门","get":"齿轮房的箱子里有「伏盐」，侧窗能看清盐井","foes":"三名轻装水匪分在桥墩两边，巡兵只沿一岸走。选另一岸可先打一人"},{"id":"Y25","n":"崖下响石","t":"野外","x":-1360,"z":688,"between":"盐阶—冷炉","lv":"35–46","hook":"桥下巡检道接冷炉背面，桥面可直接通过","get":"巡检道小箱给压风护符，出口通冷炉背面","foes":"一名持锤人巡视桥下旧道，桥面行人不引战，石墩后可安全观察下一次折返"},{"id":"Y26","n":"东脊营火","t":"野外","x":1263,"z":1456,"between":"旧驮站—雾林石环","lv":"42–55","hook":"侧坡上高处营火，林下可绕行","get":"火堆边军箱有高阶强化材料","foes":"上层一名投枪手，下层两名刀兵。侧坡绕到上层能先断投枪，林下路可完全避开"},{"id":"Y27","n":"窑背药篓","t":"野外","x":815,"z":470,"between":"浅湖船坞—灰滩埠","lv":"28–39","hook":"曲墙绕入窑背药圃，木棚下就是药箱","get":"取净露瓶护套，缩短脱战补给准备","foes":"一名偷药者只在窑外弯道和柴垛间往返。药圃内无人把守，绕过曲墙可安静取物"},{"id":"Y28","n":"祷井百阶","t":"野外","x":-1322,"z":2227,"between":"白石藏院—北关","lv":"53–66","hook":"正阶已断，山脚绕背坡，经回廊上井台","get":"井旁箱给祷术「越山灯」，回廊通西门背坡","foes":"一名守阶人巡断阶上方。走山脚能从背面进回廊，祷井边不留第二处伏击"},{"id":"Y29","n":"裂渠木闸","t":"野外","x":343,"z":1750,"between":"东泉首闸—断水廊","lv":"48–62","hook":"近走干槽，远走渠岸，两路都通外郭","get":"闸边棚里有「折影」，干槽出口通外郭","foes":"两名刀兵分守干槽两端。渠岸长路没有拦截，能观察后从对面下槽"},{"id":"Y30","n":"遗旗营地","t":"野外","x":1010,"z":2093,"between":"河心庙—逆流墟","lv":"52–65","hook":"马道横穿营地，外沿可借帐篷遮挡","get":"辎重箱给高阶锻材，旧马道接雪线","foes":"外圈两名巡兵，内帐一名重甲兵。马道直穿会同时惊动两组，帐后能分开应战"},{"id":"Y31","n":"灯匠的背街","t":"野外","x":-115,"z":1873,"between":"外郭分水庭—东陵","lv":"59–76","hook":"背街沿侧阶登二层，从里面打开东台侧门","get":"街角箱给强化材料，内闩打开后可往返东台","foes":"背街一刀一矛沿街往返，二层短廊不会再出伏兵。门内留空，便于从背面开路"},{"id":"D","n":"守门老将·铎恩","t":"野外首领","x":0,"z":68,"lv":"30–40","hook":"能正面试战也能转去西坡。受阻可去东侧水坊，经赤砂绕上货索。先过谷仍可回来打","get":"现版首胜给守桥重剑等七项。中期提案才有守桥战刃、战技「守关」、纪念物与桥墩吊笼","foes":"保留铎恩独战。厅门、重试点与西坡退路安全，掠兵不能跟进他的警戒区"},{"id":"B1","t":"大箱庭","n":"沉没圣城","x":-1214,"z":-292,"lv":"12–24","min":"75–110","hint":"从栈桥看得见柱顶圣道，也看得见下层仓街药棚。走得快会暴露在西墙的射界里。","path":"七桅埠栈桥 → 半淹仓街 → 泄水庭 → 柱顶圣道 → 西墙钟楼 → 穹顶礼殿","alt":"贴湖西残阶登荒潮堡，多打一队近卫，先从背后清掉射手。经侧墙回到泄水庭，也能顺高廊直接上钟楼。","loops":"仓街尽头的渡医侧门从院内开回栈桥，绕开整条仓街。钟楼吊篮下行回泄水庭，重试不再走无遮蔽的圣道。","feature":"仓街已有露出水面的窄道。柱顶岔路下行到盐库，有宝箱和成对守卫，想挑战司祭可继续上行。水位不锁入口。","champ":"盐库双守卫 · 沿货架分开引战，或在外廊逐一迎击。胜后得潮银刺剑。","chief":"鸣潮司祭 · 钟声预告水刃方向，沿柱列换掩体，逼其落到干台。","get":"渡医可加第四口药，和渡镇共用一次扩充。仓街箱藏精锻石。司祭掉「返潮幕」。从西墙干廊通长堤驿。","foes":"仓街两名涉水刀兵在船边卸货，西墙射手沿圣道取直线。走荒潮堡先遇两名近卫，过堡可绕到射手身后。渡医门前留作撤离处"},{"id":"B2","t":"大箱庭","n":"断海古城","x":-1783,"z":-759,"lv":"21–33","min":"85–125","hint":"市门、剧场和灯楼分立在三块错开的街区。从剧场挑台能回望刚才头顶的桥腹。","path":"东岸市门 → 斜楼屋顶 → 首桥桥腹 → 中片剧场 → 西片旧船坞 → 海门灯楼","alt":"下穿盐仓券廊可避开屋脊枪阵，狭道中要提防扑来的短刀兵。进剧场后台时，两条路分别占了楼座和舞台。","loops":"桥腹放梯直回市门，省去屋顶枪阵。船坞侧门从货栈一侧推开直通剧场后台，免走外滩。","feature":"楼座能先处理投射手，舞台可就近入库取箱。旧船侧倾，船身本身就是上层去西片的坡道，无需调平。","champ":"收索人 · 狭窄登船板上长钩封路。退回货场有回旋余地，击败得战技「回潮」。","chief":"海门双旗 · 一人掩护另一人换位。追旗上层夺视野或在下层借墩分敌。","get":"西片货栈箱给裂堤双刃和精锻石，海门双旗掉「折镜矢」。回长堤驿可随盐车去双河市。","foes":"屋脊两名枪兵前后封住窄处，券廊短刀兵在拐角换岗。上楼座可先动剧场射手，下舞台可借幕墙切断射线"},{"id":"B3","t":"大箱庭","n":"陨星巨坑","x":9,"z":-658,"lv":"外缘 8–16 · 深层 42–58","min":"90–135","hint":"从巷口向下先看到塔尖和一只停在深处的矿笼。第一岩台是拿了引铃便能安全折返的地方。","path":"沉钟巷 → 翻起的屋脊 → 第一岩台 → 倒塔内壁 → 碎星暗河 → 冲击心室","alt":"岸外矿门的排水洞通暗河上游，能跳过倒塔狭道，但一出洞就面对深层巡兵。塔外残阶从一开始就可走。","loops":"倒塔中层从窗内放梯接回第一岩台。暗河下站启用矿笼直升沉钟巷，再访可从上方召回。","feature":"上绕塔外阶能看清侧壁伏兵，内壁近但盾兵封路。塔内藏术式的书室在升笼下站上方，回头走仍值得。","champ":"栖壁拾骨者 · 贴墙突袭，退到宽岩台应战。掉鸣钟斧。","chief":"坠星遗蜕 · 观察岩屑先落的位置躲重压，塌下来的石梁反而成为通往背侧的坡道。","get":"坑缘箱给引铃，塔内书箱藏「坠日」，坑底首胜取陨星剑铭。可以先下坑，不需要到过炉城。","foes":"屋脊一名拾荒者独行，过第一岩台才有盾兵卡内壁。外阶由攀壁伏兵看守，崖边先露手臂。暗河巡兵止步于下站外"},{"id":"B4","t":"大箱庭","n":"赤铜炉城","x":514,"z":944,"lv":"35–49","min":"90–130","hint":"断桥对面是工坊门口，三排炉台一高一低，重甲兵正从下层往上走。","path":"运矿口 → 挂车外环 → 熔渣侧街 → 三列炉台 → 旧井 → 主炉膛","alt":"东侧驮道上到调度室，绕过第一排盾兵，经过弩手把守的窄栈道下到第二排炉台。","loops":"工坊侧放下短桥回运矿口，拿到重锻就可回去试。旧井底升笼回炉台，不必再穿两层重甲阵。","feature":"炽热炉沟把战场割成几个宽台。可以在宽处引战、在梁后避射，也可沿检修阶绕到监工背面。炉火不需逐座关闭。","champ":"炉前监工 · 正面蓄重破盾，侧后短击更安全。击败后铁匠提供可逆重锻，城主不作前置。","chief":"三炉铸母 · 护甲朝向决定安全侧，三排炉台交替留出蓄重窗口。","get":"坠火坑井侧箱给炉心巨锤，铸母掉「炉火衣」。炉城提升回访巨坑时的正面破盾能力。","foes":"运矿口双盾护重锤，驮道一名弩手守高架。穿过工坊后，井侧巡兵和炉台重甲错层出现，让人逐次判断从哪边破盾"},{"id":"B5","t":"大箱庭","n":"悬天修院","x":-1272,"z":1519,"lv":"42–57","min":"80–120","hint":"从山门看见隔谷的最高殿，断桥悬在半空，桥下的林坡石阶在另一峰重新露头。","path":"折脊山门 → 背坡药圃 → 失桥钟庭 → 林坡旧阶 → 东峰经楼 → 最高殿","alt":"从落钟泉进旧引水洞，绕开露天弓手，沿窄阶打过近卫，从经楼下方上来。经楼上层又能从侧面压制桥头。","loops":"从失桥钟庭启用药篮升降架可回山门。经楼侧门接通直下药圃的廊阶，重返最高殿免走林坡。","feature":"想救药师可先清背坡的追兵。想绕过他们就从旧洞去经楼。钟声与风幡只表现风势、距离和殿的位置。","champ":"守卷盲弓手 · 沿书架接近，或走低廊出现在射手侧面。掉悬桥长弓。","chief":"无钟院首 · 钟影先于棍锋落地，第二轮故意不敲响，仍能读肩势。","get":"最高殿经匣藏「复声祷」，救药师可开沿途供应。从山腰背坡接西涧堡，无需敲钟。","foes":"追兵一前一后穿过背坡药圃，上层弓手只覆盖露天林坡。引水洞近卫逼玩家贴身，出洞就能抢占经楼上层"},{"id":"B6","t":"大箱庭","n":"冰封要塞","x":408,"z":2459,"lv":"56–73","min":"95–140","hint":"南关拱洞里能看见厨房的亮窗，隔门几步的营院与自己之间横着两层箭廊。","path":"雪线折阶 → 南关门 → 冰下箭廊 → 背风营院 → 外墙敌台 → 山口狼烟台","alt":"绕东坡走齿墙破口，路上要单独面对持斧重兵。由厨房背巷进营院，能先从侧面上外墙收拾弩手。","loops":"厨房内侧掀闩直回南关，避开箭廊。敌台放下补给梯接回营院，重上狼烟台免绕外墙。","feature":"营院可先沿粮道去救援，或直上外墙打旗将。救出弩手后，王城东台的弩火会减弱。未救人也留有墙下掩体。","champ":"霜线猎手 · 在开阔冰面拉弓，从粮道侧翼能逼他换枪。取霜关盾枪。","chief":"白垒持旗将 · 旗面收紧预示齐射，风雪短暂消散才有安全反击窗口。","get":"术库箱藏「冰楔」，护送弩手撤离得旧军披肩。王城先破，弩手改回渡镇护粮，披肩仍可拿。","foes":"南关盾兵牵制脚步，两处弩位交叉压住箭廊。走东坡改打单名斧卫，从厨房进营院。已开厨房门内不再补一排人"},{"id":"B7","t":"大箱庭","n":"破碎王城","x":-480,"z":1840,"lv":"68–90","min":"150–220","hint":"分水庭抬头看见礼道断成两层。进城时要决定迎战长阶盾阵，绕去背坡，还是沿东台弩线下方的石槽靠近。","path":"分水庭 → 正门长阶 → 下城工坊 → 裂谷桥头 → 西宫台或东宫台 → 冠桥 → 双台王座","alt":"西门瓮城穿背坡残街进入工坊上层。东陵贴拱下水槽进东台下层。桥头横廊连接两边，任一入口都能先选任一宫台。","loops":"门楼内门回分水庭。裂谷桥头的货梯回工坊。冠桥前放下升降架接桥头，决战重试不用再过宫台。","feature":"西宫台穿仪仗阵，东宫台利用石墩接近弩手。任意一边走到底都能从背后推门上冠桥。另一边仍有完整支路和战利品。","champ":"断冠仪仗 · 可沿残街先杀旗手，减少增援。胜后取双庭仪剑，东侧水路殿箱有「归冠」。","chief":"守座者 · 交替使用两台的剑路与仪式，识别前两次侧路见过的盾阵和延迟动作，最后回到一对一读招。","get":"击败守座者得断冠外观。回分水庭看见水车重新运转。两台都能回访，不锁未取的宝箱。","foes":"正门盾列正面施压，西门两名伏兵分守拱廊内外，东侧弩手压着水槽。三路分开追击，近卫只在宫台接战，冠桥升降架前不驻军"}];
+const loot=[{"n":"授剑大剑","src":"起步","t":"武装","family":"大剑","req":"力14 巧10","fp":0,"desc":"双手蓄劈破韧，默认技破阵"},{"n":"灰瓦短剑","src":"P1","t":"武装","family":"短剑","req":"力8 巧10","fp":0,"desc":"窄巷连刺，命中后可早撤"},{"n":"筑炉锤","src":"P3","t":"武装","family":"锤","req":"力15","fp":0,"desc":"短柄重砸，硬甲克星"},{"n":"守渠长枪","src":"P6","t":"武装","family":"长枪","req":"力12 巧10","fp":0,"desc":"远端直刺，近身难转向"},{"n":"芦弓","src":"P11","t":"武装","family":"弓","req":"巧12","fp":0,"desc":"低消耗快射，适合分敌"},{"n":"学徒杖","src":"P4","t":"武装","family":"星杖","req":"智10","fp":0,"desc":"入门星术，配星针"},{"n":"守誓印","src":"P2","t":"武装","family":"祷印","req":"信10","fp":0,"desc":"入门祷术，配微烛"},{"n":"骨铃","src":"P5","t":"武装","family":"蚀铃","req":"感10","fp":0,"desc":"入门蚀术，配蚀蛾"},{"n":"潮银刺剑","src":"B1","t":"武装","family":"刺剑","req":"巧14 智12","fp":0,"desc":"迎击延长刺程，适合贴水步战"},{"n":"裂堤双刃","src":"B2","t":"武装","family":"双刀","req":"巧18","fp":0,"desc":"左右错步连斩，难以压住盾兵"},{"n":"鸣钟斧","src":"B3","t":"武装","family":"长斧","req":"力28 感14","fp":0,"desc":"砍中地面能让下一刀延迟震响"},{"n":"守桥战刃","src":"D","t":"武装","family":"长柄","req":"力26 巧14","fp":0,"desc":"拖行接变速劈，横扫和回扫择一"},{"n":"炉心巨锤","src":"B4","t":"武装","family":"重锤","req":"力32","fp":0,"desc":"重砸狭窄正面，落空后难回身"},{"n":"悬桥长弓","src":"B5","t":"武装","family":"弓","req":"巧24 信14","fp":0,"desc":"屏息换射程，站定时更准"},{"n":"霜关盾枪","src":"B6","t":"武装","family":"枪盾","req":"力22 巧18","fp":0,"desc":"举盾迎击后短刺，耗精较高"},{"n":"双庭仪剑","src":"B7","t":"武装","family":"大剑","req":"力24 智22 信18","fp":0,"desc":"单双段蓄力择一，分别走斩击和术波"},{"n":"盗火钩镰","src":"P17","t":"武装","family":"钩镰","req":"巧16 感12","fp":0,"desc":"勾偏小盾，无法勾开首领"},{"n":"井绳软鞭","src":"P21","t":"武装","family":"软鞭","req":"巧20","fp":0,"desc":"绕盾长扫，贴身威力低"},{"n":"双河水刀","src":"P13","t":"武装","family":"曲刀","req":"巧12","fp":0,"desc":"横斩后可顺势绕到侧面"},{"n":"漏星杖","src":"P15","t":"武装","family":"星杖","req":"智18","fp":0,"desc":"连发星术更省时，单发较弱"},{"n":"白石圣印","src":"P32","t":"武装","family":"祷印","req":"信24","fp":0,"desc":"延长守护祷术，攻击祷术耗能更高"},{"n":"饥潮铃","src":"P41","t":"武装","family":"蚀铃","req":"感22","fp":0,"desc":"持续积累加快，停手后更快消退"},{"n":"逆风长戟","src":"P40","t":"武装","family":"长柄","req":"力24 巧22","fp":0,"desc":"后撤接突刺，枪尾可阻止近身"},{"n":"盐壳大盾","src":"P30","t":"武装","family":"大盾","req":"力24","fp":0,"desc":"吃下一次重击后可盾推，背负较重"},{"n":"星针","src":"P4","t":"法术","family":"星术","req":"智10","fp":10,"desc":"快速单发，短空隙可用"},{"n":"照迹","src":"P12","t":"法术","family":"星术","req":"智10","fp":6,"desc":"侧照石面，让隐没的旧路痕短时反光"},{"n":"涟步","src":"Y14","t":"法术","family":"星术","req":"智12","fp":12,"desc":"侧移时留虚影，吸引普通射手一次"},{"n":"返潮幕","src":"B1","t":"法术","family":"星术","req":"智14","fp":20,"desc":"挡一枚轻投射物，不能挡近战横扫"},{"n":"散星扇","src":"P15","t":"法术","family":"星术","req":"智17","fp":22,"desc":"扇形近射，同一敌人受击有上限"},{"n":"折镜矢","src":"B2","t":"法术","family":"星术","req":"智19","fp":16,"desc":"在墙上折一次，适合桥底弯道"},{"n":"裂光","src":"P18","t":"法术","family":"星术","req":"智18","fp":24,"desc":"标出守卫背部弱处，须亲自绕后"},{"n":"坠日","src":"B3","t":"法术","family":"星术","req":"智28","fp":38,"desc":"延迟落点，预判慢敌的停手"},{"n":"涌壁","src":"P27","t":"法术","family":"星术","req":"智22","fp":23,"desc":"短时遮断射线，不能封路"},{"n":"冰楔","src":"B6","t":"法术","family":"星术","req":"智31","fp":30,"desc":"两次命中后短时减速，首领缩短效果"},{"n":"环冕星","src":"P38","t":"法术","family":"星术","req":"智38","fp":45,"desc":"环身星片随近战命中逐枚飞出"},{"n":"折影","src":"Y29","t":"法术","family":"星术","req":"智23","fp":18,"desc":"让远处敌人短暂失准"},{"n":"微烛","src":"P2","t":"法术","family":"祷术","req":"信10","fp":18,"desc":"引导回复少量生命，受击中断"},{"n":"引火线","src":"P7","t":"法术","family":"祷术","req":"信11","fp":13,"desc":"沿地向前放火，迫使轻敌移位"},{"n":"盐衣","src":"P9","t":"法术","family":"祷术","req":"信14","fp":16,"desc":"短时抵御毒与腐蚀"},{"n":"炉火衣","src":"B4","t":"法术","family":"祷术","req":"信20","fp":25,"desc":"近身武器短暂附火"},{"n":"复声祷","src":"B5","t":"法术","family":"祷术","req":"信25","fp":28,"desc":"第二声钟响时在原地再治疗一次"},{"n":"止鸣","src":"P31","t":"法术","family":"祷术","req":"信19","fp":18,"desc":"压下脚步声，已开战时无效"},{"n":"护灯阵","src":"P32","t":"法术","family":"祷术","req":"信24","fp":30,"desc":"留在光圈内时减轻受击伤害"},{"n":"守烛","src":"P46","t":"法术","family":"祷术","req":"信29","fp":35,"desc":"承受下一击时保留少量精力"},{"n":"岩响","src":"Y8","t":"法术","family":"祷术","req":"信15","fp":16,"desc":"短时承受冲击，不能免伤或硬扛处决"},{"n":"残照","src":"Y16","t":"法术","family":"祷术","req":"信17","fp":12,"desc":"低血时增强下一道治疗"},{"n":"越山灯","src":"Y28","t":"法术","family":"祷术","req":"信26","fp":24,"desc":"为自己和身边的护送对象挡一次飞矢"},{"n":"归冠","src":"B7","t":"法术","family":"祷术","req":"智26 信22","fp":42,"desc":"消耗残留星片换取近身冲击"},{"n":"蚀蛾","src":"P5","t":"法术","family":"蚀术","req":"感10","fp":11,"desc":"命中留下可积累的蚀痕"},{"n":"淤潮","src":"P36","t":"法术","family":"蚀术","req":"感17","fp":22,"desc":"使泥地上的普通目标步伐迟滞"},{"n":"蚀流","src":"P39","t":"法术","family":"蚀术","req":"感26","fp":30,"desc":"沿一条水路蔓延，无水时距离减半"},{"n":"潮咒","src":"P41","t":"法术","family":"蚀术","req":"感23","fp":23,"desc":"让连续命中的第三击附蚀"},{"n":"缚影","src":"P43","t":"法术","family":"蚀术","req":"感25","fp":27,"desc":"将小型敌人短时牵回施术点"},{"n":"灰舌","src":"Y3","t":"法术","family":"蚀术","req":"感13","fp":15,"desc":"引爆蚀痕换立即伤害"},{"n":"风葬","src":"Y5","t":"法术","family":"蚀术","req":"感21","fp":26,"desc":"把蚀痕转移给邻近目标"},{"n":"伏盐","src":"Y24","t":"法术","family":"蚀术","req":"感18","fp":20,"desc":"沿脚边留陷阱，踩中才积蚀"},{"n":"破阵","src":"起步","t":"战技","family":"大剑","req":"","fp":0,"desc":"沉肩踏入上挑"},{"n":"回潮","src":"B2","t":"战技","family":"大剑、曲刀","req":"","fp":0,"desc":"斜退接横斩"},{"n":"撑篙","src":"P10","t":"战技","family":"长枪","req":"","fp":0,"desc":"点地后撤"},{"n":"牵锋","src":"P17","t":"战技","family":"钩镰","req":"","fp":0,"desc":"绕进盾侧"},{"n":"雁返","src":"P20","t":"战技","family":"弓","req":"","fp":0,"desc":"侧滚后快射"},{"n":"截流","src":"P26","t":"战技","family":"刺剑、短剑","req":"","fp":0,"desc":"格开直刺反击"},{"n":"燎刃","src":"P29","t":"战技","family":"大剑、长斧","req":"","fp":0,"desc":"沿地扬起火星"},{"n":"沉肩","src":"P33","t":"战技","family":"大盾、锤","req":"","fp":0,"desc":"侧身顶开小型敌"},{"n":"切浪","src":"P37","t":"战技","family":"曲刀、双刀","req":"","fp":0,"desc":"贴地两段回斩"},{"n":"落砧","src":"P42","t":"战技","family":"锤、重锤","req":"","fp":0,"desc":"延迟下砸"},{"n":"列隙","src":"P44","t":"战技","family":"长柄、长枪","req":"","fp":0,"desc":"穿过窄缝的直刺"},{"n":"翻刃","src":"Y2","t":"战技","family":"短剑、刺剑","req":"","fp":0,"desc":"反手斜切"},{"n":"破霜","src":"Y6","t":"战技","family":"重锤、枪盾","req":"","fp":0,"desc":"震开围身轻敌"},{"n":"悬断","src":"Y9","t":"战技","family":"软鞭","req":"","fp":0,"desc":"钩索下拉飞行目标"},{"n":"错锋","src":"Y19","t":"战技","family":"大剑、双刀","req":"","fp":0,"desc":"佯斩蓄势后换边"},{"n":"守关","src":"D","t":"战技","family":"长柄","req":"","fp":0,"desc":"收柄蓄扫，可追按回扫"}];
+const presets=[["初始剑士",0,[10,10,10,10,10,10,10,10]],["重剑",4,[24,10,16,24,10,10,10,10]],["灵巧",4,[22,10,14,10,28,10,10,10]],["星术",4,[20,18,10,10,10,26,10,10]],["祷剑",4,[21,16,13,12,10,10,22,10]],["蚀术",4,[20,16,12,10,12,10,10,24]],["重剑后期",9,[40,10,27,43,15,10,10,10]]];
+function calc(v,w){
+ const [life,mind,st,str,dex,int,faith,arc]=v;
+ const lv=1+v.reduce((a,b)=>a+b-10,0),u=1+.09*w;
+ const across=(x,lo,hi)=>Math.max(0,Math.min(x,hi)-lo);
+ const power=x=>across(x,10,30)+.5*across(x,30,50)+.2*across(x,50,99);
+ const hp=1050+35*across(life,10,25)+22*across(life,25,40)+10*across(life,40,60)+3*across(life,60,99);
+ const fp=75+5*across(mind,10,25)+3*across(mind,25,40)+across(mind,40,99);
+ const energy=110+2*across(st,10,25)+across(st,25,40)+Math.floor(across(st,40,99)/3);
+ const equip=48+across(st,10,30)+.5*across(st,30,99);
+ const factor=u*(1+.015*power(str)+.005*power(dex));
+ const round=x=>Math.round(x+1e-8), dmg=[145,245,370,270,850].map(a=>round(a*factor)),[light,heavy,charge,skill,crit]=dmg;
+ const spell=round(215*u*(1+.02*power(int))),pokes=Math.ceil(8400/spell);
+ const next=lv===713?0:250+30*lv+2*lv*lv;
+ const total=(lv-1)*250+15*lv*(lv-1)+(lv-1)*lv*(2*lv-1)/3;
+ return {lv,hp,fp,energy,equip,dmg,light,charge,skill,crit,spell,pokes,next,total,slams:Math.ceil(hp/660),hits:Math.ceil(8400/light),punish:charge*2+skill+light+crit,base:Math.floor(fp/10),faithBonus:round(power(faith)*2),arcBonus:round(power(arc)*2)}
+}
+const $=id=>document.getElementById(id);
+const stats=['生命力','集中力','耐力','力气','灵巧','智力','信仰','感应'];
+const short=['生','集','耐','力','巧','智','信','感'];
+const labels=['生命上限','专注上限','精力与负重','重兵补正','轻兵与弓','星术','祷术','蚀术积累'];
+const colors={'大箱庭':'#ffe197','小箱庭':'#9cdeea','野外首领':'#ff957b','聚落':'#94e4ae','野外':'#e5cafa','境内':'#c6d0d2'};
+const keys=Object.keys(colors);
+const dict=Object.fromEntries(places.map(p=>[p.id,p]));
+const origin=id=>id==='起步'?'授剑厅':dict[id].n;
+const media={'星术':'星杖','祷术':'祷印','蚀术':'蚀铃'};
+const sorted=['大箱庭','小箱庭','野外首领','聚落','野外','境内'].flatMap(k=>places.filter(p=>p.t===k).sort((a,b)=>parseInt(a.lv)-parseInt(b.lv)));
+const dataByType=t=>t==='全览'?sorted.filter(p=>p.t!=='境内'):sorted.filter(p=>p.t===t);
+function create(tag,cls,content){const a=document.createElement(tag);if(cls)a.className=cls;if(content!=null)a.textContent=content;return a}
+function btn(name,action,cls){const a=create('button',cls,name);a.type='button';a.onclick=action;return a}
+function addOpt(s,v,label){const a=create('option','',label);a.value=v;s.appendChild(a)}
+function active(b,v){b.setAttribute('aria-pressed',String(v))}
+function dlOf(pairs){const dl=create('dl');for(const [key,val] of pairs)if(val){dl.append(create('dt','',key),create('dd','',val))}return dl}
+const num=x=>x.toLocaleString('zh-CN');
+let sel='B1',kind='大箱庭',group=dataByType(kind),page=0;
+const board=$('board'),bg=$('ground'),pins=$('pins');
+let width=1,height=1,cx=-343,cz=971,scale=1,zoom=1,drag=null;
+const art='../../../../Unity美术/项目/群星/制作/王道舆图/七境/';
+let alternate=false;
+bg.onerror=()=>{if(!alternate){alternate=true;bg.src=art+'校样/世界全图.jpg'}else{bg.hidden=true;$('mapErr').hidden=false}};
+bg.src=art+'成图/Realm.png';
+function changeTab(i){
+ page=i;for(let k=0;k<3;k++){$('view'+k).hidden=k!==i;active($('to'+k),k===i)}
+ if(i===0)paint();if(i===1)renderLoot();if(i===2)renderBuild()
+}
+for(let i=0;i<3;i++)$('to'+i).onclick=()=>changeTab(i);
+for(const k of ['全览',...keys]){
+ const count=dataByType(k).length;addOpt($('kind'),k,(k==='境内'?'箱庭内原址':k)+' · '+count);
+ if(k!=='全览'&&k!=='境内'){const lab=create('span','', '● '+k+' '+count);lab.style.color=colors[k];$('legend').appendChild(lab)}
+}
+function paint(){
+ if(page!==0)return;
+ width=board.clientWidth;height=board.clientHeight;if(!width||!height)return;
+ scale=Math.min(width/3830,height/4070)*zoom;
+ const size=4096*scale;bg.style.width=size+'px';bg.style.height=size+'px';
+ bg.style.transform='translate('+(width/2+(-2304-cx)*scale)+'px,'+(height/2-(3072-cz)*scale)+'px)';
+ pins.replaceChildren();
+ const toDraw=group.slice().sort((a,b)=>(a.id===sel?2:a.t==='大箱庭'?1:0)-(b.id===sel?2:b.t==='大箱庭'?1:0));
+ for(const p of toDraw){
+  const x=width/2+(p.x-cx)*scale,y=height/2+(cz-p.z)*scale;if(x<0||y<0||x>width||y>height)continue;
+  const here=p.id===sel,major=p.t==='大箱庭';
+  const mark=btn('',()=>{choose(p.id,false)},'pin'+(here?' here':'')+(p.between?' proposal':'')+(major?' major':''));
+  mark.style.left=x+'px';mark.style.top=y+'px';mark.style.setProperty('--pin',colors[p.t]);
+  mark.title=p.n+' · '+p.lv+' 级';mark.setAttribute('aria-label',mark.title);
+  if(here||major&&(kind==='大箱庭'||width>550)){
+    const label=create('span','',p.n);
+    if(x<58)label.style.left='0';if(x>width-58)label.style.right='0';
+    if(y>height-48)label.style.top='-32px';mark.appendChild(label)
+  }
+  pins.appendChild(mark)
+ }
+}
+function resetMap(){cx=-343;cz=971;zoom=1;paint()}
+function aim(z){const pt=dict[sel];cx=pt.x;cz=pt.z;zoom=z;paint()}
+function bound(){cx=Math.max(-2304,Math.min(1792,cx));cz=Math.max(-1024,Math.min(3072,cz))}
+function move(f,x=width/2,y=height/2){
+ const z=Math.max(.8,Math.min(25,zoom*f)),d=(1-zoom/z)/scale;
+ cx+=(x-width/2)*d;cz-=(y-height/2)*d;zoom=z;bound();paint()
+}
+function choose(id,pan){
+ sel=id;const p=dict[id];$('point').value=id;
+ const display=$('story');display.replaceChildren();
+ const top=create('div','eyebrow',p.id+'　'+p.t+'　/　建议 '+p.lv+' 级');
+ display.append(top,create('h2','',p.n));
+ display.appendChild(create('p','dim',p.id==='Y10'?'主工程已有两名掠兵 · 井心 X '+p.x+'　Z '+p.z+' 米':p.between?'拟选路段 · '+p.between:(p.min?'初探 '+p.min+' 分钟　·　':'')+'X '+p.x+'　Z '+p.z+' 米'));
+ const pairs=p.min?[['第一眼',p.hint],['主要区域',p.path],['另一条路',p.alt],['打开回路',p.loops],['走哪一边',p.feature],['途中敌人（提案）',p.foes],['可选强敌',p.champ],['区域首领',p.chief],['收获',p.get]]:[['路线',p.hook],[p.id==='D'||p.id==='Y10'?'本场交锋':'敌人和绕法（提案）',p.foes],['收获',p.get]];
+ display.appendChild(dlOf(pairs));
+ const links=$('prizes');links.replaceChildren();
+ for(const q of loot.filter(k=>k.src===id))links.appendChild(btn(q.n,()=>{$('query').value=q.n;$('what').value='';$('only').checked=false;changeTab(1)}));
+ if(id==='P1')links.appendChild(btn('去净衣井院',()=>jump('Y10')));
+ if(id==='Y10')links.appendChild(btn('看灰瓦村全村',()=>jump('P1')));
+ if(id==='D')links.appendChild(btn('对战试算',()=>changeTab(2)));
+ const parent={P8:'B1',P14:'B3',P24:'B5',P25:'B4',P34:'B4',P45:'B7'}[id];
+ if(parent)links.appendChild(btn('查看所属箱庭',()=>setGroup('大箱庭',parent)));
+ for(const b of $('sitesList').children)active(b,b.dataset.pid===sel);
+ if(pan&&zoom>1.1)aim(zoom);else paint()
+}
+function setGroup(k,id){
+ kind=k;group=dataByType(k);$('kind').value=k;
+ const menu=$('point'),grid=$('sitesList');menu.replaceChildren();grid.replaceChildren();
+ for(const p of group){
+   addOpt(menu,p.id,p.n+' · '+p.lv+' 级');
+   const b=btn(p.n,()=>choose(p.id,true));b.dataset.pid=p.id;b.appendChild(create('small','',p.lv));grid.appendChild(b)
+ }
+ zoom=1;cx=-343;cz=971;choose(id||group[0].id,false)
+}
+function jump(s){
+ if(s==='起步'){changeTab(2);return}
+ const p=dict[s];changeTab(0);setGroup(p.t,s);aim(p.t==='大箱庭'?1.8:3);window.scrollTo(0,0)
+}
+$('kind').onchange=e=>setGroup(e.target.value);
+$('point').onchange=e=>choose(e.target.value,true);
+function shift(i){const n=group.findIndex(p=>p.id===sel);choose(group[(n+i+group.length)%group.length].id,true)}
+$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
+$('home').onclick=resetMap;$('closeup').onclick=()=>aim(Math.max(zoom,dict[sel].t==='大箱庭'?2.7:6));
+$('more').onclick=()=>move(1.55);$('less').onclick=()=>move(1/1.55);
+board.addEventListener('wheel',e=>{e.preventDefault();const r=board.getBoundingClientRect();move(e.deltaY>0 ? .86 : 1.16,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+board.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button'))return;board.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cx,cz]});
+board.addEventListener('pointermove',e=>{if(drag){cx=drag[2]-(e.clientX-drag[0])/scale;cz=drag[3]+(e.clientY-drag[1])/scale;bound();paint()}});
+board.addEventListener('lostpointercapture',()=>{drag=null});new ResizeObserver(paint).observe(board);
+
+let build=[...presets[1][2]],rank=4,preset=1;
+const inputs=[];
+function missing(item){
+  if(!item.req)return [];
+  const deficits=[];
+  for(const need of item.req.split(' ')){
+    const i=short.indexOf(need[0]),v=Number(need.slice(1)),dual=$('two').checked&&i===3&&item.t==='武装'&&!['大盾','弓','星杖','蚀铃','祷印','枪盾'].includes(item.family);
+    const lack=(dual?Math.ceil(v/1.5):v)-build[i];
+    if(lack>0)deficits.push(stats[i]+'差 '+lack)
+  }
+  return deficits
+}
+function eligible(o){return !missing(o).length}
+function renderLoot(){
+ const box=$('lootList');box.replaceChildren();const kw=$('query').value.trim(),t=$('what').value;
+ const list=loot.filter(o=>(!t||o.t===t||o.family===t)&&(!$('only').checked||eligible(o))&&[o.n,o.req,o.t,o.family,o.desc,origin(o.src)].join(' ').includes(kw));
+ const b=calc(build,rank);
+ $('lootReport').textContent='已列出 '+list.length+' 项　·　当前 '+b.lv+' 级　·　'+($('two').checked?'双手近战':'按原始力气')+'　·　'+stats.map((s,i)=>short[i]+build[i]).join(' ');
+ for(const o of list){
+   const cell=create('article','frame'),miss=missing(o);
+   cell.append(create('div','eyebrow',o.t+'　/　'+o.family),create('h3','',o.n));
+   if(o.t==='战技')cell.appendChild(create('p','dim','装在适配的兵器上，每件一招'));
+   else {
+    cell.appendChild(create('p','dim',o.req+(o.fp?'　·　'+media[o.family]+'　·　专注 '+o.fp:'')));
+    cell.appendChild(create('p',miss.length?'short':'ok',miss.length?miss.join('，'):'属性达标'))
+   }
+   cell.append(create('p','',o.desc),btn(o.src==='起步'?'查看初始属性':'定位 · '+origin(o.src),()=>{if(o.src==='起步')loadPreset(0);jump(o.src)}));box.appendChild(cell)
+ }
+ if(!list.length)box.appendChild(create('p','dim','没有符合条件的结果，可清空关键词或取消属性筛选。'))
+}
+for(const id of ['what','only'])$(id).onchange=renderLoot;
+$('query').oninput=renderLoot;$('rebuild').onclick=()=>changeTab(2);
+function loadPreset(i){preset=i;rank=presets[i][1];build=[...presets[i][2]];$('two').checked=true;renderBuild()}
+function adjust(i,value){
+  const v=Number(value);if(value!==''&&Number.isFinite(v)){build[i]=Math.max(10,Math.min(99,Math.round(v)));preset=-1}renderBuild()
+}
+for(let i=0;i<stats.length;i++){
+  const el=create('div','stat'),field=create('div'),input=create('input'),lab=create('label','',stats[i]+' · '+labels[i]);
+  input.type='number';input.min=10;input.max=99;input.step=1;input.id='attribute'+i;lab.htmlFor=input.id;
+  input.onchange=()=>adjust(i,input.value);inputs.push(input);
+  const less=btn('−',()=>adjust(i,build[i]-1)),more=btn('＋',()=>adjust(i,build[i]+1));
+  less.setAttribute('aria-label','降低'+stats[i]);more.setAttribute('aria-label','增加'+stats[i]);field.append(less,input,more);el.append(lab,field);$('stats').appendChild(el)
+}
+presets.forEach(([n,w,v],i)=>$('presets').appendChild(btn(n+' '+calc(v,w).lv+'级',()=>loadPreset(i))));
+function metric(node,entries){
+ const group=create('div','kpis');
+ for(const [label,value] of entries){const tile=create('div');tile.append(create('small','',label),create('b','',String(value)));group.appendChild(tile)}
+ node.appendChild(group)
+}
+function renderBuild(){
+ const b=calc(build,rank);
+ inputs.forEach((n,i)=>n.value=build[i]);[...$('presets').children].forEach((n,i)=>active(n,i===preset));
+ $('level').textContent='等级 '+b.lv;$('weapon').value=rank;$('rank').textContent='+'+rank;
+ const cost=$('cost');cost.replaceChildren();
+ metric(cost,[['生命',b.hp],['专注',b.fp],['精力',b.energy]]);
+ cost.appendChild(create('p','','累计投入 '+num(b.total)+' 星灰　·　'+(b.next?'下一级 '+num(b.next):'已满级')));
+ cost.appendChild(create('p','dim','负重上限 '+b.equip+'　·　祷疗属性 +'+b.faithBonus+'%　·　蚀积累属性 +'+b.arcBonus+'%'));
+ const eligibleCount=k=>loot.filter(o=>o.t===k&&eligible(o)).length;
+ $('eligible').textContent='属性达标　武装 '+eligibleCount('武装')+'/24　法术 '+eligibleCount('法术')+'/32';
+ const v=$('combat');v.replaceChildren();
+ const can=eligible(loot[0]);
+ metric(v,[['重劈致死',b.slams+' 击'],['大剑轻斩',can?b.light:'未达标'],['星针',b.spell]]);
+ const bag=can?'对中期提案每次满蓄 '+b.charge+'、破阵 '+b.skill+'、处决 '+b.crit+'。只靠轻斩需 '+b.hits+' 刀。':'授剑大剑要求力14、巧10。'+missing(loot[0]).join('，')+'，可尝试双手握持。';
+ const need=Math.max(0,Math.ceil((10*b.pokes-b.fp)/100));
+ const rows=[['授剑大剑',bag]];
+ if(can)rows.push(['失衡前后','无衰减时两次满蓄、破阵加一刀轻斩共 140 削韧。再接处决共 '+num(b.punish)+' 伤害。重锻能把轻斩前的削韧从 129 提到 137，首领阈值 135。']);
+ rows.push(['学徒杖与星针','满专注可发 '+b.base+' 次，纯星针全命中需 '+b.pokes+' 次。'+(need?'至少再补 '+need+' 口蓝药，按每口 100、没有溢出试算。':'一管专注足够。')]);
+ if(can)rows.push(['不计恢复的一段连招','滚一次、破阵、满蓄还剩 '+(b.energy-104)+' 精力。重锻后'+(b.energy>=112?'剩 '+(b.energy-112)+' 精力。':'还差 '+(112-b.energy)+' 精力。')]);
+ rows.push(['读招','横扫 415，突刺 510，拖刃重劈 660，半血后的回扫 335。双扫全中损失 750。']);
+ v.appendChild(dlOf(rows))
+}
+$('two').onchange=renderBuild;$('weapon').oninput=e=>{rank=Number(e.target.value);preset=-1;renderBuild()};
+$('seeLoot').onclick=()=>{$('what').value='';$('only').checked=true;$('query').value='';changeTab(1)};
+$('seeDorn').onclick=()=>jump('D');
+$('firstYard').onclick=()=>jump('Y10');
+setGroup('大箱庭','B1');renderBuild();changeTab(0);
+if(location.hash==='#Y10')jump('Y10');
+})();
+</script>
+</body>
+</html>
